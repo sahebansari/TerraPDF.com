@@ -44,9 +44,9 @@ layout: base.njk
         </span>
         <div class="home-release-copy">
           <p class="home-release-kicker">New release</p>
-          <h2 id="home-release-title">TerraPDF {{ site.version }} renders documents 2–30× faster.</h2>
+          <h2 id="home-release-title">TerraPDF {{ site.version }} fixes chained alignment and table layout.</h2>
           <p>
-            Faster text, tables, images, fonts, and QR codes, with 60–95% less memory allocated and no code changes needed. A one-page invoice renders at about 10,000 pages per second on two CPUs.
+            AlignRight().AlignMiddle() now applies both alignments, and content after a table no longer overlaps it when the page sets a default text style. Drop-in upgrade from 2.4.0.
           </p>
         </div>
         <div class="home-release-actions">

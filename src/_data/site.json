@@ -1,7 +1,7 @@
 {
-  "version": "2.4.0",
-  "releaseDate": "September 27, 2026",
-  "releaseHighlight": "Faster Rendering, Lower Memory",
+  "version": "2.4.1",
+  "releaseDate": "November 29, 2026",
+  "releaseHighlight": "Alignment and Table Fixes",
   "url": "https://terrapdf.com",
   "github": "https://github.com/sahebansari/TerraPDF",
   "nuget": "https://www.nuget.org/packages/TerraPDF/",

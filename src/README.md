@@ -17,6 +17,11 @@ A free, pure C# library designed for fast and reliable PDF generation.
 
 📚 **Documentation:** https://github.com/sahebansari/TerraPDF/tree/master/docs
 
+> **New in 2.4.1:** Chaining a horizontal and a vertical alignment
+(`AlignRight().AlignMiddle()`) now applies both, and tables on a page with a
+`DefaultTextStyle` no longer overlap the content after them. See the
+[Changelog](/changelog/).
+>
 > **New in 2.4.0:** Documents render 2–30× faster with 60–95% fewer allocations,
 and existing code needs no changes. Text layout, tables, PNG images, custom fonts,
 QR codes, and the vector canvas are all faster; a logo used in every document is

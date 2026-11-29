@@ -92,6 +92,20 @@ dotnet test</code></pre>
     <h2>📋 Version History</h2>
     <p>See what's new in each release:</p>
 
+     <h3>v2.4.1 - November 29, 2026</h3>
+     <ul>
+       <li><strong>Chained alignment</strong>: a horizontal and a vertical alignment (<code>AlignRight().AlignMiddle()</code>, in either order) now both apply; only the outermost took effect before.</li>
+       <li><strong>Table row heights</strong>: tables on a page with a <code>DefaultTextStyle</code> are drawn with the row heights they were measured with, so the content after a table no longer overlaps it.</li>
+       <li><strong>Agent packages</strong>: TerraPDF.Agents and TerraPDF.Mcp 1.0.2 build on TerraPDF 2.4.1.</li>
+     </ul>
+
+     <h3>v2.4.0 - September 27, 2026</h3>
+     <ul>
+       <li><strong>Performance</strong>: documents render 2&ndash;30&times; faster with 60&ndash;95% fewer allocations; text layout, tables, PNG images, fonts, QR codes, and the vector canvas are all faster, with no code changes needed.</li>
+       <li><strong>Font widths</strong>: built-in font widths now match the Adobe AFM metrics, so text with curly quotes or bullets may wrap slightly differently.</li>
+       <li><strong>PNG errors</strong>: a corrupt PNG is reported when the document is saved rather than by <code>Image(...)</code>.</li>
+     </ul>
+
      <h3>v2.3.0 - September 26, 2026</h3>
      <ul>
        <li><strong>Gradient fills</strong>: <code>PathDescriptor.FillLinearGradient</code> (any angle) and <code>FillRadialGradient</code> paint a two-stop PDF shading clipped to the path, and still combine with an outline, even-odd fill, opacity, and dashes.</li>
