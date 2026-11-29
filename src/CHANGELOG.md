@@ -13,6 +13,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.4.1] - 2026-11-29
+
+A bug-fix release.
+
+### Fixed
+- Chaining a horizontal and a vertical alignment decorator on one container
+  (`AlignRight().AlignMiddle()`, in either order) now applies both axes; before,
+  only the outermost one took effect.
+- Tables drawn inside a page with a `DefaultTextStyle` now use the same row
+  heights they were measured with, so the content after a table no longer
+  overlaps it.
+
+### Agent packages
+- **TerraPDF.Agents 1.0.2** and **TerraPDF.Mcp 1.0.2** build on TerraPDF 2.4.1,
+  so JSON specs get the same alignment and table fixes.
+
+---
+
 ## [2.4.0] - 2026-09-27
 
 A performance release. Documents render 2–30× faster with 60–95% fewer
