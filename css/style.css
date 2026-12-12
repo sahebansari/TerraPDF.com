@@ -19,12 +19,25 @@
   --primary-light: #2f6fce;
   --secondary: #16a34a;
   --accent: #e5a50a;
-  --accent-cyan: #0e9fbd;
-  --accent-rose: #d94680;
 
-  /* Multi-hue brand spectrum — used for top-accent bars and glows on
-     cards, heroes, and CTAs so vivid color reads consistently sitewide. */
-  --gradient-accent: linear-gradient(90deg, var(--primary) 0%, var(--accent-cyan) 25%, var(--secondary) 50%, var(--accent) 75%, var(--accent-rose) 100%);
+  /* Dual-tone brand: navy/blue + gold. --accent-cyan and --accent-rose are
+     legacy names kept so existing rules keep working; they now resolve to the
+     two tones (a second blue, and deep gold) instead of separate hues. */
+  --accent-cyan: #2a63b8;
+  --accent-rose: #7a5a06;
+  --navy: #0b1e3b;
+  --navy-deep: #091830;
+  --gold: #e5a50a;
+  --gold-light: #f2c45a;
+  --gold-deep: #7a5a06;
+
+  /* Logo mark tones (see .logo-mark) */
+  --logo-tone-1: var(--navy);
+  --logo-tone-2: var(--gold);
+  --logo-word: var(--navy);
+
+  /* Top-accent bars on cards, heroes and CTAs: blue into gold. */
+  --gradient-accent: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 60%, var(--gold) 100%);
 
   /* Neutrals */
   --text: #0f172a;
@@ -42,6 +55,12 @@
 
   /* Gradients */
   --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  --gradient-button: linear-gradient(180deg, #1457b8 0%, var(--primary) 100%);
+  --gradient-button-hover: linear-gradient(180deg, var(--primary) 0%, var(--primary-dark) 100%);
+  --gradient-gold: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
+  --gradient-icon-tile: linear-gradient(180deg, #eaf2fd 0%, #dbe8fa 100%);
+  --gradient-icon-gold: linear-gradient(135deg, #8a6508 0%, #b8860b 100%);
+  --gradient-hero: linear-gradient(180deg, #f3f7fd 0%, #ffffff 100%);
   --gradient-card: #ffffff;
   --gradient-card-hover: #ffffff;
 
@@ -79,7 +98,7 @@
   /* Radii */
   --radius-sm: 6px;
   --radius: 10px;
-  --radius-lg: 14px;
+  --radius-lg: 16px;
 
    /* Typography — the OS's own UI font, not a downloaded web font. Nothing
       to fetch means nothing can swap in after first paint. */
@@ -91,6 +110,13 @@
   --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
   --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
   --shadow-lg: 0 16px 32px -12px rgba(15, 23, 42, 0.14), 0 4px 8px -4px rgba(15, 23, 42, 0.06);
+
+  /* Luxe elevation: layered, navy-tinted, static (no blur filters) */
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 14px 28px -20px rgba(15, 23, 42, 0.28);
+  --shadow-panel: 0 30px 60px -28px rgba(11, 30, 59, 0.55), 0 12px 24px -16px rgba(11, 30, 59, 0.4);
+  --shadow-header: 0 1px 0 var(--border), 0 8px 24px -16px rgba(11, 30, 59, 0.25);
+  --shadow-btn-primary: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 18px -8px rgba(10, 69, 149, 0.6);
+  --shadow-btn-gold: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 18px -8px rgba(229, 165, 10, 0.7);
 }
 
 /* Theme applied via [data-theme], set by js/theme.js before first paint
@@ -109,8 +135,13 @@
   --primary-light: #7db4f5;
   --secondary: #22c55e;
   --accent: #f0b429;
-  --accent-cyan: #22d3ee;
-  --accent-rose: #f472b6;
+  --accent-cyan: #7db4f5;
+  --accent-rose: #f2c45a;
+  --gold-deep: #f2c45a;
+
+  --logo-tone-1: #e6edf7;
+  --logo-tone-2: var(--gold-light);
+  --logo-word: #f1f5f9;
 
   /* Neutrals */
   --text: #f1f5f9;
@@ -128,6 +159,11 @@
 
   /* Gradients */
   --gradient-card: #101a2e;
+  --gradient-icon-tile: linear-gradient(180deg, #17294a 0%, #112140 100%);
+  --gradient-icon-gold: linear-gradient(135deg, #a87a0a 0%, #c8921a 100%);
+  --gradient-button: linear-gradient(180deg, #3f7fde 0%, var(--primary) 100%);
+  --gradient-button-hover: linear-gradient(180deg, var(--primary) 0%, #2f66bd 100%);
+  --gradient-hero: linear-gradient(180deg, #0f1a31 0%, #0b1220 100%);
   --gradient-card-hover: #16233c;
 
   /* Code (dark theme, matches vendored atom-one-dark.min.css) */
@@ -156,12 +192,9 @@
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.45);
   --shadow: 0 1px 3px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.35);
   --shadow-lg: 0 16px 32px -12px rgba(0, 0, 0, 0.6), 0 4px 8px -4px rgba(0, 0, 0, 0.4);
-}
-
-[data-theme="dark"] .logo {
-  background: #fff;
-  padding: 4px 8px;
-  border-radius: 8px;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 28px -20px rgba(0, 0, 0, 0.7);
+  --shadow-panel: 0 30px 60px -28px rgba(0, 0, 0, 0.8), 0 12px 24px -16px rgba(0, 0, 0, 0.6);
+  --shadow-header: 0 1px 0 var(--border), 0 8px 24px -16px rgba(0, 0, 0, 0.6);
 }
 
 /* Base prose links get the brighter variant — --primary itself is tuned
@@ -173,6 +206,11 @@
 
 [data-theme="dark"] a:hover {
   color: var(--primary);
+}
+
+[data-theme="dark"] a.btn-primary,
+[data-theme="dark"] a.btn-primary:hover {
+  color: #ffffff;
 }
 
 html {
@@ -230,14 +268,28 @@ body {
    color: var(--primary);
  }
 
- .logo-img {
-   height: 40px;
+ .logo-mark {
+   height: 36px;
    width: auto;
    display: block;
+   flex-shrink: 0;
  }
+
+ .logo-mark .t { stroke: var(--logo-tone-1); }
+ .logo-mark .p { stroke: var(--logo-tone-2); }
 
  .logo-text {
    line-height: 1;
+   color: var(--logo-word);
+   letter-spacing: -0.01em;
+ }
+
+ .logo-text span {
+   color: var(--primary);
+ }
+
+ [data-theme="dark"] .logo-text span {
+   color: var(--gold-light);
  }
 
 .nav-links {
@@ -337,14 +389,14 @@ body {
 }
 
 .btn-primary {
-  background: var(--primary);
+  background: var(--gradient-button);
   color: white;
   border-color: var(--primary);
-  box-shadow: var(--shadow-xs), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  box-shadow: var(--shadow-btn-primary);
 }
 
 .btn-primary:hover {
-  background: var(--primary-dark);
+  background: var(--gradient-button-hover);
   border-color: var(--primary-dark);
   color: white;
   box-shadow: var(--shadow);
@@ -417,8 +469,8 @@ a:hover {
   padding: var(--space-3xl) var(--space-xl);
   background:
     radial-gradient(50rem 22rem at 15% -6rem, rgba(47, 111, 206, 0.18), transparent 68%),
-    radial-gradient(30rem 18rem at 100% 4rem, rgba(14, 159, 189, 0.14), transparent 65%),
-    radial-gradient(28rem 16rem at 100% 100%, rgba(217, 70, 128, 0.12), transparent 62%),
+    radial-gradient(30rem 18rem at 100% 4rem, rgba(42, 99, 184, 0.14), transparent 65%),
+    radial-gradient(28rem 16rem at 100% 100%, rgba(229, 165, 10, 0.12), transparent 62%),
     linear-gradient(180deg, var(--bg) 0%, var(--bg-alt) 100%);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -530,8 +582,8 @@ a:hover {
   border-radius: var(--radius-lg);
   background:
     radial-gradient(44rem 20rem at 15% -6rem, rgba(47, 111, 206, 0.16), transparent 68%),
-    radial-gradient(28rem 16rem at 100% 4rem, rgba(14, 159, 189, 0.12), transparent 65%),
-    radial-gradient(26rem 14rem at 100% 100%, rgba(217, 70, 128, 0.1), transparent 62%),
+    radial-gradient(28rem 16rem at 100% 4rem, rgba(42, 99, 184, 0.12), transparent 65%),
+    radial-gradient(26rem 14rem at 100% 100%, rgba(229, 165, 10, 0.1), transparent 62%),
     linear-gradient(180deg, var(--bg) 0%, var(--bg-alt) 100%);
 }
 
@@ -1172,10 +1224,10 @@ pre code.hljs {
    margin-bottom: var(--space-md);
  }
 
- .footer-logo-img {
-   height: 32px;
-   width: auto;
-   display: block;
+ .footer-logo .logo-mark {
+   height: 30px;
+   --logo-tone-1: #ffffff;
+   --logo-tone-2: var(--gold-light);
  }
 
  .footer-logo h4 {
@@ -1552,7 +1604,7 @@ pre {
 
 .features-categorized .category-group:nth-child(5n+1)::before { background: var(--primary); }
 .features-categorized .category-group:nth-child(5n+2)::before { background: var(--accent-cyan); }
-.features-categorized .category-group:nth-child(5n+3)::before { background: var(--secondary); }
+.features-categorized .category-group:nth-child(5n+3)::before { background: var(--gold); }
 .features-categorized .category-group:nth-child(5n+4)::before { background: var(--accent); }
 .features-categorized .category-group:nth-child(5n+5)::before { background: var(--accent-rose); }
 
@@ -1748,8 +1800,8 @@ a[target="_blank"]::after {
 .cta-section {
   background:
     radial-gradient(36rem 18rem at 10% 0%, rgba(10, 69, 149, 0.14), transparent 65%),
-    radial-gradient(28rem 16rem at 100% 100%, rgba(217, 70, 128, 0.12), transparent 62%),
-    radial-gradient(24rem 14rem at 100% 0%, rgba(22, 163, 74, 0.08), transparent 60%),
+    radial-gradient(28rem 16rem at 100% 100%, rgba(229, 165, 10, 0.12), transparent 62%),
+    radial-gradient(24rem 14rem at 100% 0%, rgba(42, 99, 184, 0.08), transparent 60%),
     var(--cta-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -2178,9 +2230,9 @@ a[target="_blank"]::after {
   border-radius: 0;
   background:
     radial-gradient(46rem 26rem at 18% -8rem, rgba(47, 111, 206, 0.28), transparent 68%),
-    radial-gradient(34rem 22rem at 100% 6rem, rgba(14, 159, 189, 0.2), transparent 65%),
-    radial-gradient(30rem 20rem at 100% 100%, rgba(217, 70, 128, 0.18), transparent 62%),
-    radial-gradient(30rem 18rem at 0% 100%, rgba(22, 163, 74, 0.16), transparent 60%),
+    radial-gradient(34rem 22rem at 100% 6rem, rgba(42, 99, 184, 0.2), transparent 65%),
+    radial-gradient(30rem 20rem at 100% 100%, rgba(229, 165, 10, 0.18), transparent 62%),
+    radial-gradient(30rem 18rem at 0% 100%, rgba(42, 99, 184, 0.16), transparent 60%),
     linear-gradient(180deg, var(--bg) 0%, var(--bg-alt) 100%);
   text-align: center;
 }
@@ -2243,20 +2295,20 @@ a[target="_blank"]::after {
 }
 
 .home-simple-badges span:nth-child(4n+2) {
-  background: rgba(14, 159, 189, 0.1);
-  border-color: rgba(14, 159, 189, 0.24);
+  background: rgba(42, 99, 184, 0.1);
+  border-color: rgba(42, 99, 184, 0.24);
   color: var(--accent-cyan);
 }
 
 .home-simple-badges span:nth-child(4n+3) {
-  background: rgba(22, 163, 74, 0.1);
-  border-color: rgba(22, 163, 74, 0.22);
-  color: var(--secondary);
+  background: rgba(229, 165, 10, 0.1);
+  border-color: rgba(229, 165, 10, 0.22);
+  color: var(--accent-rose);
 }
 
 .home-simple-badges span:nth-child(4n+4) {
-  background: rgba(217, 70, 128, 0.1);
-  border-color: rgba(217, 70, 128, 0.22);
+  background: rgba(229, 165, 10, 0.1);
+  border-color: rgba(229, 165, 10, 0.22);
   color: var(--accent-rose);
 }
 
@@ -2289,11 +2341,11 @@ a[target="_blank"]::after {
   padding: var(--space-md) var(--space-xl);
   overflow: hidden;
   border: 1px solid rgba(10, 69, 149, 0.22);
-  border-left: 4px solid var(--secondary);
+  border-left: 4px solid var(--primary);
   border-right: 4px solid var(--accent-rose);
   border-radius: 50px;
   background:
-    linear-gradient(100deg, rgba(47, 111, 206, 0.22) 0%, rgba(14, 159, 189, 0.18) 45%, rgba(22, 163, 74, 0.16) 75%, rgba(217, 70, 128, 0.14) 100%),
+    linear-gradient(100deg, rgba(47, 111, 206, 0.22) 0%, rgba(42, 99, 184, 0.18) 45%, rgba(229, 165, 10, 0.12) 75%, rgba(229, 165, 10, 0.14) 100%),
     var(--bg);
   box-shadow: 0 18px 40px -28px rgba(10, 69, 149, 0.5);
 }
@@ -2322,7 +2374,7 @@ a[target="_blank"]::after {
 
 .home-release-kicker {
   margin: 0 0 0.15rem;
-  color: var(--secondary);
+  color: var(--accent-rose);
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -2419,11 +2471,11 @@ a[target="_blank"]::after {
 }
 
 .home-simple-feature-grid article:nth-child(2) .home-simple-feature-icon {
-  background: linear-gradient(135deg, var(--accent-cyan) 0%, #67d6ea 100%);
+  background: linear-gradient(135deg, var(--accent-cyan) 0%, #7db4f5 100%);
 }
 
 .home-simple-feature-grid article:nth-child(3) .home-simple-feature-icon {
-  background: linear-gradient(135deg, var(--secondary) 0%, #4ade80 100%);
+  background: var(--gradient-icon-gold);
 }
 
 .home-simple-feature-icon svg {
