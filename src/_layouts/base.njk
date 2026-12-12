@@ -238,54 +238,74 @@
     </main>
 
     <footer class="site-footer">
-    <div class="container footer-content">
-      <div class="footer-section">
-        <div class="footer-logo">
-          <img src="/images/tp-logo-nav.png" alt="TerraPDF Logo" class="footer-logo-img" width="42" height="32" loading="lazy" decoding="async">
-          <h2>TerraPDF</h2>
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a href="/" class="footer-logo" aria-label="TerraPDF home">
+          <span class="footer-logo-tile"><img src="/images/tp-logo-nav.png" alt="" width="42" height="32" loading="lazy" decoding="async"></span>
+          <span class="footer-wordmark">Terra<span>PDF</span></span>
+        </a>
+        <p class="footer-tagline">A lightweight, zero-dependency, pure C# library for generating professional PDF documents.</p>
+        <div class="footer-install" id="footer-install">
+          <code class="command">dotnet add package TerraPDF</code>
+          <button type="button" class="copy-btn" data-copy-target="#footer-install .command" aria-label="Copy the install command">Copy</button>
         </div>
-        <p>A lightweight, zero-dependency, pure C# library for generating professional PDF documents.</p>
+        <ul class="footer-badges">
+          <li>MIT</li>
+          <li>.NET 8 / 9 / 10</li>
+          <li>v{{ site.version }}</li>
+        </ul>
       </div>
-      <div class="footer-section">
-        <h2>Quick Links</h2>
+
+      <nav class="footer-col" aria-labelledby="footer-product">
+        <h2 id="footer-product">Product</h2>
         <ul>
           <li><a href="/features/">Features</a></li>
           <li><a href="/getting-started/">Getting Started</a></li>
           <li><a href="/docs/">Documentation</a></li>
           <li><a href="/samples/">Samples</a></li>
+          <li><a href="/download/">Download</a></li>
           <li><a href="/enterprise/">Enterprise</a></li>
-          <li><a href="/faq/">FAQ</a></li>
-          <li><a href="https://github.com/sahebansari/TerraPDF" rel="noopener nofollow noreferrer">GitHub Repository</a></li>
         </ul>
-      </div>
-      <div class="footer-section">
-        <h2>Resources</h2>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="footer-resources">
+        <h2 id="footer-resources">Resources</h2>
         <ul>
           <li><a href="https://www.nuget.org/packages/TerraPDF/" rel="noopener nofollow noreferrer">NuGet Package</a></li>
+          <li><a href="https://github.com/sahebansari/TerraPDF" rel="noopener nofollow noreferrer">GitHub Repository</a></li>
           <li><a href="https://github.com/sahebansari/TerraPDF/tree/master/docs" rel="noopener nofollow noreferrer">Full Documentation</a></li>
+          <li><a href="/changelog/">Changelog</a></li>
+          <li><a href="/docs/ai-agents/">For AI Agents</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="footer-community">
+        <h2 id="footer-community">Community</h2>
+        <ul>
           <li><a href="https://github.com/sahebansari/TerraPDF/issues" rel="noopener nofollow noreferrer">Report an Issue</a></li>
           <li><a href="https://github.com/sahebansari/TerraPDF/blob/master/CONTRIBUTING.md" rel="noopener nofollow noreferrer">Contributing</a></li>
-          <li><a href="/docs/ai-agents/">For AI Agents</a></li>
-          <li><a href="/changelog/">Changelog</a></li>
+          <li><a href="/contact/">Contact</a></li>
           <li><a href="/security/">Security Policy</a></li>
         </ul>
-      </div>
-      <div class="footer-section">
-        <h2>License &amp; Legal</h2>
-        <p>MIT License &mdash; Free for commercial and personal use.</p>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="footer-legal">
+        <h2 id="footer-legal">Legal</h2>
         <ul>
           <li><a href="/privacy/">Privacy Policy</a></li>
           <li><a href="/legal/">Legal</a></li>
-          <li><a href="/contact/">Contact</a></li>
+          <li><a href="https://github.com/sahebansari/TerraPDF/blob/master/LICENSE" rel="noopener nofollow noreferrer">MIT License</a></li>
         </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; {{ buildYear }} TerraPDF. Released under the <a href="https://github.com/sahebansari/TerraPDF/blob/master/LICENSE" rel="noopener nofollow noreferrer">MIT License</a>.</p>
+        <p class="footer-signature">Designed with ❤️ by <a href="https://sahebansari.com" target="_blank" rel="noopener noreferrer">Saheb Ansari</a></p>
       </div>
     </div>
-     <div class="footer-bottom">
-        <div class="container">
-          <p>&copy; {{ buildYear }} TerraPDF. Released under the <a href="https://github.com/sahebansari/TerraPDF/blob/master/LICENSE" rel="noopener nofollow noreferrer">MIT License</a>.</p>
-          <p class="footer-signature">Designed with ❤️ by <a href="https://sahebansari.com" target="_blank" rel="noopener noreferrer">Saheb Ansari</a></p>
-        </div>
-      </div>
-   </footer>
+  </footer>
 </body>
 </html>

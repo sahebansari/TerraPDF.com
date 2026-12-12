@@ -1199,108 +1199,6 @@ pre code.hljs {
   color: var(--callout-success-text);
 }
 
-/* ===========================================
-   Footer
-   =========================================== */
-
- .site-footer {
-   background: var(--navy-deep);
-   border-top: 2px solid var(--gold);
-   color: #d1d5db;
-   padding: var(--space-2xl) 0 0;
-   margin-top: auto;
- }
-
- .footer-logo {
-   display: flex;
-   align-items: center;
-   gap: var(--space-sm);
-   margin-bottom: var(--space-md);
- }
-
- .footer-logo-img {
-   height: 32px;
-   width: auto;
-   display: block;
- }
-
- .footer-logo h2 {
-   margin-bottom: 0;
-   color: white;
-   font-size: 1rem;
- }
-
-.footer-content {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: var(--space-2xl);
-  padding-bottom: var(--space-xl);
-  border-bottom: 1px solid #374151;
-}
-
-.footer-section h2 {
-  color: white;
-  font-size: 1rem;
-  margin-bottom: var(--space-md);
-}
-
-.footer-section p {
-  color: #9ca3af;
-  font-size: 0.9rem;
-}
-
-.footer-section ul {
-  list-style: none;
-}
-
-.footer-section ul li {
-  margin-bottom: var(--space-sm);
-}
-
-.footer-section a {
-  color: #9ca3af;
-  text-decoration: none;
-  font-size: 0.9rem;
-  transition: color var(--transition);
-}
-
-.footer-section a:hover {
-  color: white;
-}
-
-.footer-bottom {
-  padding: var(--space-lg) 0;
-  text-align: center;
-  font-size: 0.85rem;
-  color: #9ca3af;
-}
-
-.footer-bottom p {
-  margin: 0;
-}
-
-.footer-bottom a {
-  color: #9ca3af;
-}
-
-.footer-bottom a:hover {
-  color: white;
-}
-
-p.footer-signature {
-  margin-top: var(--space-xs);
-  font-size: 0.8rem;
-}
-
-.footer-signature a {
-  color: var(--primary-light);
-  text-decoration: none;
-  transition: color var(--transition);
-}
-
-.footer-signature a:hover {
-  color: var(--accent);
-}
 
 /* ===========================================
    API Reference Tables
@@ -1389,11 +1287,6 @@ p.footer-signature {
 
   .features-grid {
     grid-template-columns: 1fr;
-  }
-
-  .footer-content {
-    grid-template-columns: 1fr;
-    gap: var(--space-lg);
   }
 
   .cta-section {
@@ -3550,11 +3443,6 @@ main {
   color: #7db4f5;
 }
 
-.footer-signature a,
-.site-footer .footer-bottom a {
-  color: #7db4f5;
-}
-
 /* links inside running text are underlined, not told apart by colour alone */
 .content-section :is(p, li, td, dd) a:not(.btn):not(.feature-chip):not(.docs-nav-link),
 .docs-main :is(p, li, td) a:not(.btn):not(.docs-nav-link),
@@ -3573,8 +3461,7 @@ main {
   margin-top: 0;
 }
 
-.callout a,
-.footer-bottom a {
+.callout a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
@@ -3674,4 +3561,257 @@ main {
 
 [data-theme="dark"] .home-facts strong {
   color: var(--gold-light);
+}
+
+/* ===========================================
+   Footer (master template)
+   =========================================== */
+
+.site-footer {
+  margin-top: auto;
+  padding: var(--space-3xl) 0 0;
+  border-top: 2px solid var(--gold);
+  background: var(--navy-deep);
+  color: #b6c4dc;
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) repeat(4, minmax(0, 1fr));
+  gap: var(--space-2xl) var(--space-xl);
+  padding-bottom: var(--space-2xl);
+}
+
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+.footer-logo-tile {
+  display: grid;
+  place-items: center;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.footer-logo-tile img {
+  display: block;
+  width: auto;
+  height: 30px;
+}
+
+.footer-wordmark {
+  color: #ffffff;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.footer-wordmark span {
+  color: var(--gold-light);
+}
+
+.footer-tagline {
+  max-width: 340px;
+  margin: 1rem 0 1.25rem;
+  color: #9db0cc;
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.footer-install {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  max-width: 340px;
+  padding: 0.55rem 0.7rem 0.55rem 1rem;
+  border: 1px solid #1d3558;
+  border-radius: 10px;
+  background: var(--navy);
+}
+
+.footer-install .command {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #e6edf7;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.footer-install .command::before {
+  content: '$ ';
+  color: var(--gold-light);
+}
+
+.footer-install .copy-btn {
+  padding: 0.2rem 0.65rem;
+  border: 1px solid #2c4a78;
+  border-radius: 6px;
+  background: transparent;
+  color: #c9d6ea;
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.footer-install .copy-btn:hover {
+  border-color: var(--gold-light);
+  color: #ffffff;
+}
+
+.footer-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-badges li {
+  margin: 0;
+  padding: 0.15rem 0.65rem;
+  border: 1px solid #1d3558;
+  border-radius: 999px;
+  color: #9db0cc;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.footer-col h2 {
+  margin: 0 0 1rem;
+  color: var(--gold-light);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.footer-col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-col li {
+  margin: 0 0 0.6rem;
+}
+
+.footer-col a {
+  color: #b6c4dc;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.footer-col a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  border-top: 1px solid #1d3558;
+  padding: 1.25rem 0;
+  color: #9db0cc;
+  font-size: 0.85rem;
+}
+
+.footer-bottom .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+.footer-bottom a {
+  color: #b6c4dc;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.footer-bottom a:hover {
+  color: #ffffff;
+}
+
+.footer-signature a {
+  color: #7db4f5;
+}
+
+.footer-signature a:hover {
+  color: var(--gold-light);
+}
+
+@media (max-width: 1000px) {
+  .footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .footer-bottom .container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ===========================================
+   Dark mode: no decorative horizontal rules.
+   Lines stay on the header and the footer only; sections are separated by
+   space, and table rows by a barely-there tint. (:root so the navy code
+   windows, which carry data-theme="dark" in both themes, are untouched
+   in light mode.)
+   =========================================== */
+:root[data-theme="dark"] hr,
+:root[data-theme="dark"] .docs-main > hr {
+  display: none;
+}
+
+:root[data-theme="dark"] .prose-sections .content-section,
+:root[data-theme="dark"] .feature-cat,
+:root[data-theme="dark"] .sample-links,
+:root[data-theme="dark"] .pkg-card dl > div,
+:root[data-theme="dark"] .home-hero-install,
+:root[data-theme="dark"] .home-facts {
+  border-top: 0;
+  border-bottom: 0;
+}
+
+:root[data-theme="dark"] .section-header:has(h1)::before {
+  border-bottom: 0;
+}
+
+:root[data-theme="dark"] .code-titlebar {
+  border-bottom: 0;
+}
+
+:root[data-theme="dark"] .content-section table,
+:root[data-theme="dark"] .api-table {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme="dark"] .content-section th,
+:root[data-theme="dark"] .content-section td,
+:root[data-theme="dark"] .api-table th,
+:root[data-theme="dark"] .api-table td {
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+/* keep the signature clear of the floating scroll-to-top button */
+.footer-bottom .container {
+  padding-right: 5rem;
 }
