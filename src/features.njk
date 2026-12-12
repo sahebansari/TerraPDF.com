@@ -7,129 +7,170 @@ layout: base.njk
 
 <div class="container">
   <div class="section-header">
-    <h1>TerraPDF Features</h1>
-    <p>A comprehensive C# PDF generation library built for .NET developers. Zero dependencies, pure managed code, and designed for production reports, invoices, and document automation.</p>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Features</span></nav>
+    <div class="page-eyebrow">Everything included</div>
+    <h1>A complete toolkit for generating documents</h1>
+    <p>Pure managed code, zero dependencies, and a fluent API that covers layout, text, tables, graphics, fonts and encryption.</p>
   </div>
 
   <!-- ==================== FEATURE CATEGORIES OVERVIEW ==================== -->
   <div class="content-section">
-    <h2>Feature Overview</h2>
-    <p>Explore TerraPDF's capabilities organized by functional area. Click any feature name to learn more.</p>
-    
-    <div class="features-categorized">
-      <!-- Text & Typography -->
-      <div class="category-group">
-        <h3 class="category-title">Text & Typography</h3>
-        <ul class="category-features">
-          <li><a href="#text-typography">Text styling</a> — bold, italic, underline, strikethrough</li>
-          <li><a href="#multi-span">Multi-span text</a> — inline formatting within text blocks</li>
-          <li><a href="#font-control">Font control</a> — size, color, line height</li>
-          <li><a href="#custom-fonts">Custom fonts</a> — embed TrueType fonts for full Unicode, with Devanagari-aware shaping</li>
-          <li><a href="#material-colors">Material Design colors</a> — built-in palette with darken/lighten</li>
-          <li><a href="#headings">Semantic headings</a> — H1–H6 with auto TOC integration</li>
-        </ul>
-      </div>
+    <nav class="feature-tabs" aria-label="Feature categories">
+      <a href="#cat-text-and-typography">Text &amp; Typography</a>
+      <a href="#cat-layout-system">Layout System</a>
+      <a href="#cat-decorators-and-styling">Decorators &amp; Styling</a>
+      <a href="#cat-page-and-document">Page &amp; Document</a>
+      <a href="#cat-navigation-and-links">Navigation &amp; Links</a>
+      <a href="#cat-media-and-graphics">Media &amp; Graphics</a>
+      <a href="#cat-security-and-encoding">Security &amp; Encoding</a>
+      <a href="#cat-reusability">Reusability</a>
+      <a href="#cat-metadata-and-properties">Metadata &amp; Properties</a>
+      <a href="#cat-output-and-units">Output &amp; Units</a>
+    </nav>
 
-      <!-- Layout System -->
-      <div class="category-group">
-        <h3 class="category-title">Layout System</h3>
-        <ul class="category-features">
-          <li><a href="#column-layout">Column layout</a> — vertical stacking with pagination</li>
-          <li><a href="#row-layout">Row layout</a> — horizontal arrangement with flexible sizing</li>
-          <li><a href="#table-layout">Table layout</a> — grids with headers, cell spanning</li>
-          <li><a href="#font-control">Alignment</a> — horizontal and vertical positioning</li>
-          <li><a href="#layers">Layers</a> — stacked content planes for overlays</li>
-          <li><a href="#inlined">Inlined flow</a> — paragraph-style text wrapping</li>
-        </ul>
+    <section class="feature-cat" id="cat-text-and-typography" aria-labelledby="cat-text-and-typography-title">
+      <div class="feature-cat-intro">
+        <h2 id="cat-text-and-typography-title">Text &amp; Typography</h2>
+        <p>Rich, precisely controlled text with the fonts you choose.</p>
+        <a href="/docs/text-and-spans/">Read the guide &rarr;</a>
       </div>
+      <div class="feature-cat-grid">
+        <a class="feature-chip" href="#text-typography"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 20 12 4l7 16M8 14h8"/></svg></span><span><strong>Text styling</strong><span class="d">bold, italic, underline, strikethrough</span></span></a>
+        <a class="feature-chip" href="#multi-span"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 6h16M4 12h10M4 18h14"/></svg></span><span><strong>Multi-span text</strong><span class="d">inline formatting within text blocks</span></span></a>
+        <a class="feature-chip" href="#font-control"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span><span><strong>Font control</strong><span class="d">size, color, line height</span></span></a>
+        <a class="feature-chip" href="#custom-fonts"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 20 12 4l7 16M8 14h8"/></svg></span><span><strong>Custom fonts</strong><span class="d">embed TrueType fonts for full Unicode, with Devanagari-aware shaping</span></span></a>
+        <a class="feature-chip" href="#material-colors"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-.7-1.6-.7-2.6c0-1 .8-1.4 1.7-1.4H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z"/><circle cx="8" cy="11" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="11" r="1"/></svg></span><span><strong>Material Design colors</strong><span class="d">built-in palette with darken/lighten</span></span></a>
+        <a class="feature-chip" href="#headings"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 4v16M18 4v16M6 12h12"/></svg></span><span><strong>Semantic headings</strong><span class="d">H1–H6 with auto TOC integration</span></span></a>
+      </div>
+    </section>
 
-      <!-- Decorators & Styling -->
-      <div class="category-group">
-        <h3 class="category-title">Decorators & Styling</h3>
-        <ul class="category-features">
-          <li><a href="#spacing">Margin & padding</a> — full unit support (pt, mm, cm, inch)</li>
-          <li><a href="#backgrounds">Backgrounds</a> — solid fills, gradients</li>
-          <li><a href="#borders">Borders</a> — simple, rounded, per-edge</li>
-          <li><a href="#lines">Lines</a> — horizontal and vertical rules</li>
-          <li><a href="#rounded-boxes">Rounded boxes</a> — combined fill + border with radius</li>
-          <li><a href="#aspect-ratio">Aspect ratio</a> — content scaling constraints</li>
-        </ul>
+    <section class="feature-cat" id="cat-layout-system" aria-labelledby="cat-layout-system-title">
+      <div class="feature-cat-intro">
+        <h2 id="cat-layout-system-title">Layout System</h2>
+        <p>Compose pages from rows, columns, tables and layers.</p>
+        <a href="/docs/layout/">Read the guide &rarr;</a>
       </div>
+      <div class="feature-cat-grid">
+        <a class="feature-chip" href="#column-layout"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span><span><strong>Column layout</strong><span class="d">vertical stacking with pagination</span></span></a>
+        <a class="feature-chip" href="#row-layout"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span><span><strong>Row layout</strong><span class="d">horizontal arrangement with flexible sizing</span></span></a>
+        <a class="feature-chip" href="#table-layout"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 5h16v14H4zM4 11h16M12 5v14"/></svg></span><span><strong>Table layout</strong><span class="d">grids with headers, cell spanning</span></span></a>
+        <a class="feature-chip" href="#font-control"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span><span><strong>Alignment</strong><span class="d">horizontal and vertical positioning</span></span></a>
+        <a class="feature-chip" href="#layers"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span><span><strong>Layers</strong><span class="d">stacked content planes for overlays</span></span></a>
+        <a class="feature-chip" href="#inlined"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span><span><strong>Inlined flow</strong><span class="d">paragraph-style text wrapping</span></span></a>
+      </div>
+    </section>
 
-      <!-- Page & Document -->
-      <div class="category-group">
-        <h3 class="category-title">Page & Document</h3>
-        <ul class="category-features">
-          <li><a href="#page-config">Page configuration</a> — size, margins, orientation</li>
-          <li><a href="#headers-footers">Headers & footers</a> — repeating areas on every page</li>
-          <li><a href="#page-breaks">Page breaks</a> — forced breaks and pagination control</li>
-          <li><a href="#page-numbers">Page numbers</a> — current page and total count</li>
-          <li><a href="#page-orientation">Page orientation</a> — portrait and landscape</li>
-        </ul>
+    <section class="feature-cat" id="cat-decorators-and-styling" aria-labelledby="cat-decorators-and-styling-title">
+      <div class="feature-cat-intro">
+        <h2 id="cat-decorators-and-styling-title">Decorators &amp; Styling</h2>
+        <p>Spacing, backgrounds, borders and rules.</p>
+        <a href="/docs/decorators/">Read the guide &rarr;</a>
       </div>
+      <div class="feature-cat-grid">
+        <a class="feature-chip" href="#spacing"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></span><span><strong>Margin & padding</strong><span class="d">full unit support (pt, mm, cm, inch)</span></span></a>
+        <a class="feature-chip" href="#backgrounds"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-.7-1.6-.7-2.6c0-1 .8-1.4 1.7-1.4H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z"/><circle cx="8" cy="11" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="11" r="1"/></svg></span><span><strong>Backgrounds</strong><span class="d">solid fills, gradients</span></span></a>
+        <a class="feature-chip" href="#borders"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></span><span><strong>Borders</strong><span class="d">simple, rounded, per-edge</span></span></a>
+        <a class="feature-chip" href="#lines"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></span><span><strong>Lines</strong><span class="d">horizontal and vertical rules</span></span></a>
+        <a class="feature-chip" href="#rounded-boxes"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></span><span><strong>Rounded boxes</strong><span class="d">combined fill + border with radius</span></span></a>
+        <a class="feature-chip" href="#aspect-ratio"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span><span><strong>Aspect ratio</strong><span class="d">content scaling constraints</span></span></a>
+      </div>
+    </section>
 
-      <!-- Navigation & Links -->
-      <div class="category-group">
-        <h3 class="category-title">Navigation & Links</h3>
-        <ul class="category-features">
-          <li><a href="#hyperlinks">Hyperlinks</a> — clickable URL and email links</li>
-          <li><a href="#internal-links">Internal links</a> — jump to specific pages</li>
-          <li><a href="#table-of-contents">Table of Contents</a> — auto-generated from headings</li>
-          <li><a href="#bookmarks">PDF bookmarks</a> — hierarchical outline navigation</li>
-        </ul>
+    <section class="feature-cat" id="cat-page-and-document" aria-labelledby="cat-page-and-document-title">
+      <div class="feature-cat-intro">
+        <h2 id="cat-page-and-document-title">Page &amp; Document</h2>
+        <p>Page setup, headers, footers and numbering.</p>
+        <a href="/docs/page-sizes-and-units/">Read the guide &rarr;</a>
       </div>
+      <div class="feature-cat-grid">
+        <a class="feature-chip" href="#page-config"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 3h9l3 3v15H6zM15 3v4h4"/></svg></span><span><strong>Page configuration</strong><span class="d">size, margins, orientation</span></span></a>
+        <a class="feature-chip" href="#headers-footers"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 3h9l3 3v15H6zM15 3v4h4"/></svg></span><span><strong>Headers & footers</strong><span class="d">repeating areas on every page</span></span></a>
+        <a class="feature-chip" href="#page-breaks"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 3h9l3 3v15H6zM15 3v4h4"/></svg></span><span><strong>Page breaks</strong><span class="d">forced breaks and pagination control</span></span></a>
+        <a class="feature-chip" href="#page-numbers"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 3h9l3 3v15H6zM15 3v4h4"/></svg></span><span><strong>Page numbers</strong><span class="d">current page and total count</span></span></a>
+        <a class="feature-chip" href="#page-orientation"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 3h9l3 3v15H6zM15 3v4h4"/></svg></span><span><strong>Page orientation</strong><span class="d">portrait and landscape</span></span></a>
+      </div>
+    </section>
 
-      <!-- Media & Graphics -->
-      <div class="category-group">
-        <h3 class="category-title">Media & Graphics</h3>
-        <ul class="category-features">
-          <li><a href="#images">Images</a> — PNG, JPEG from files, bytes, or streams, flowed or positioned on a canvas with fit and crop modes</li>
-          <li><a href="#vector-graphics">Vector graphics</a> — canvas shapes, dashes, arcs, pie sectors, rotated text, images, grids, and charts</li>
-          <li><a href="#barcodes-qr-codes">Barcodes & QR codes</a> — vector-rendered Code128 barcodes and ISO/IEC 18004 QR codes</li>
-          <li><a href="#dynamic-components">Dynamic components</a> — defer content generation</li>
-          <li><a href="#debugging">Debug visualisation</a> — debug areas and pointers</li>
-        </ul>
+    <section class="feature-cat" id="cat-navigation-and-links" aria-labelledby="cat-navigation-and-links-title">
+      <div class="feature-cat-intro">
+        <h2 id="cat-navigation-and-links-title">Navigation &amp; Links</h2>
+        <p>Links, contents pages and bookmarks.</p>
+        <a href="/docs/table-of-contents/">Read the guide &rarr;</a>
       </div>
+      <div class="feature-cat-grid">
+        <a class="feature-chip" href="#hyperlinks"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span><strong>Hyperlinks</strong><span class="d">clickable URL and email links</span></span></a>
+        <a class="feature-chip" href="#internal-links"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span><strong>Internal links</strong><span class="d">jump to specific pages</span></span></a>
+        <a class="feature-chip" href="#table-of-contents"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span><span><strong>Table of Contents</strong><span class="d">auto-generated from headings</span></span></a>
+        <a class="feature-chip" href="#bookmarks"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span><span><strong>PDF bookmarks</strong><span class="d">hierarchical outline navigation</span></span></a>
+      </div>
+    </section>
 
-      <!-- Security & Encoding -->
-      <div class="category-group">
-        <h3 class="category-title">Security & Encoding</h3>
-        <ul class="category-features">
-          <li><a href="#encryption">PDF encryption</a> — AES-256 by default, passwords, and permission flags</li>
-          <li><a href="#winansi">WinAnsi text</a> — Windows-1252 and Latin-1 character coverage</li>
-        </ul>
+    <section class="feature-cat" id="cat-media-and-graphics" aria-labelledby="cat-media-and-graphics-title">
+      <div class="feature-cat-intro">
+        <h2 id="cat-media-and-graphics-title">Media &amp; Graphics</h2>
+        <p>Images, vector drawing, barcodes and QR codes.</p>
+        <a href="/docs/vector-graphics/">Read the guide &rarr;</a>
       </div>
+      <div class="feature-cat-grid">
+        <a class="feature-chip" href="#images"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg></span><span><strong>Images</strong><span class="d">PNG, JPEG from files, bytes, or streams, flowed or positioned on a canvas with fit and crop modes</span></span></a>
+        <a class="feature-chip" href="#vector-graphics"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 18c4-12 12-12 16 0"/><circle cx="4" cy="18" r="1.5"/><circle cx="20" cy="18" r="1.5"/></svg></span><span><strong>Vector graphics</strong><span class="d">canvas shapes, dashes, arcs, pie sectors, rotated text, images, grids, and charts</span></span></a>
+        <a class="feature-chip" href="#barcodes-qr-codes"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2M18 14h2M14 18h2M18 18v2"/></svg></span><span><strong>Barcodes & QR codes</strong><span class="d">vector-rendered Code128 barcodes and ISO/IEC 18004 QR codes</span></span></a>
+        <a class="feature-chip" href="#dynamic-components"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><path d="M17 13v8M13 17h8"/></svg></span><span><strong>Dynamic components</strong><span class="d">defer content generation</span></span></a>
+        <a class="feature-chip" href="#debugging"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 18c4-12 12-12 16 0"/><circle cx="4" cy="18" r="1.5"/><circle cx="20" cy="18" r="1.5"/></svg></span><span><strong>Debug visualisation</strong><span class="d">debug areas and pointers</span></span></a>
+      </div>
+    </section>
 
-      <!-- Reusability -->
-      <div class="category-group">
-        <h3 class="category-title">Reusability</h3>
-        <ul class="category-features">
-          <li><a href="#icomponent">IComponent</a> — reusable content blocks</li>
-          <li><a href="#idocument">IDocument</a> — reusable document templates</li>
-          <li><a href="#conditional">Conditional rendering</a> — ShowIf for runtime logic</li>
-        </ul>
+    <section class="feature-cat" id="cat-security-and-encoding" aria-labelledby="cat-security-and-encoding-title">
+      <div class="feature-cat-intro">
+        <h2 id="cat-security-and-encoding-title">Security &amp; Encoding</h2>
+        <p>Encrypt documents and cover the characters you need.</p>
+        <a href="/docs/encryption/">Read the guide &rarr;</a>
       </div>
+      <div class="feature-cat-grid">
+        <a class="feature-chip" href="#encryption"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span><strong>PDF encryption</strong><span class="d">AES-256 by default, passwords, and permission flags</span></span></a>
+        <a class="feature-chip" href="#winansi"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span><strong>WinAnsi text</strong><span class="d">Windows-1252 and Latin-1 character coverage</span></span></a>
+      </div>
+    </section>
 
-      <!-- Metadata & Properties -->
-      <div class="category-group">
-        <h3 class="category-title">Metadata & Properties</h3>
-        <ul class="category-features">
-          <li><a href="#document-metadata">Document metadata</a> — title, author, subject, keywords</li>
-          <li><a href="#content-direction">Content direction</a> — LTR and RTL text support</li>
-          <li><a href="#lists">Lists</a> — ordered and unordered with custom markers</li>
-        </ul>
+    <section class="feature-cat" id="cat-reusability" aria-labelledby="cat-reusability-title">
+      <div class="feature-cat-intro">
+        <h2 id="cat-reusability-title">Reusability</h2>
+        <p>Reusable components and document templates.</p>
+        <a href="/docs/components-and-templates/">Read the guide &rarr;</a>
       </div>
+      <div class="feature-cat-grid">
+        <a class="feature-chip" href="#icomponent"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><path d="M17 13v8M13 17h8"/></svg></span><span><strong>IComponent</strong><span class="d">reusable content blocks</span></span></a>
+        <a class="feature-chip" href="#idocument"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><path d="M17 13v8M13 17h8"/></svg></span><span><strong>IDocument</strong><span class="d">reusable document templates</span></span></a>
+        <a class="feature-chip" href="#conditional"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><path d="M17 13v8M13 17h8"/></svg></span><span><strong>Conditional rendering</strong><span class="d">ShowIf for runtime logic</span></span></a>
+      </div>
+    </section>
 
-      <!-- Output & Units -->
-      <div class="category-group">
-        <h3 class="category-title">Output & Units</h3>
-        <ul class="category-features">
-          <li><a href="#output-options">Output options</a> — file, stream, byte array</li>
-          <li><a href="#units">Length units</a> — points, millimetres, centimetres, inches</li>
-          <li><a href="#page-sizes">Built-in page sizes</a> — A0–A6, Letter, Legal, Tabloid</li>
-        </ul>
+    <section class="feature-cat" id="cat-metadata-and-properties" aria-labelledby="cat-metadata-and-properties-title">
+      <div class="feature-cat-intro">
+        <h2 id="cat-metadata-and-properties-title">Metadata &amp; Properties</h2>
+        <p>Document properties, text direction and lists.</p>
+        <a href="/docs/metadata/">Read the guide &rarr;</a>
       </div>
-    </div>
+      <div class="feature-cat-grid">
+        <a class="feature-chip" href="#document-metadata"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg></span><span><strong>Document metadata</strong><span class="d">title, author, subject, keywords</span></span></a>
+        <a class="feature-chip" href="#content-direction"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg></span><span><strong>Content direction</strong><span class="d">LTR and RTL text support</span></span></a>
+        <a class="feature-chip" href="#lists"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><span><strong>Lists</strong><span class="d">ordered and unordered with custom markers</span></span></a>
+      </div>
+    </section>
+
+    <section class="feature-cat" id="cat-output-and-units" aria-labelledby="cat-output-and-units-title">
+      <div class="feature-cat-intro">
+        <h2 id="cat-output-and-units-title">Output &amp; Units</h2>
+        <p>Where documents go, and the units they are measured in.</p>
+        <a href="/docs/page-sizes-and-units/">Read the guide &rarr;</a>
+      </div>
+      <div class="feature-cat-grid">
+        <a class="feature-chip" href="#output-options"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 17 17 3l4 4L7 21zM8 12l2 2M11 9l2 2M14 6l2 2"/></svg></span><span><strong>Output options</strong><span class="d">file, stream, byte array</span></span></a>
+        <a class="feature-chip" href="#units"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 17 17 3l4 4L7 21zM8 12l2 2M11 9l2 2M14 6l2 2"/></svg></span><span><strong>Length units</strong><span class="d">points, millimetres, centimetres, inches</span></span></a>
+        <a class="feature-chip" href="#page-sizes"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 3h9l3 3v15H6zM15 3v4h4"/></svg></span><span><strong>Built-in page sizes</strong><span class="d">A0–A6, Letter, Legal, Tabloid</span></span></a>
+      </div>
+    </section>
+
   </div>
 
   <!-- ==================== DETAILED FEATURES ==================== -->
@@ -769,27 +810,27 @@ Color.Black  // "#000000"</code></pre>
     
     <div class="features-grid">
       <div class="feature-card">
-        <h4>Zero Dependencies</h4>
+        <h3>Zero Dependencies</h3>
         <p>No native binaries, no third-party runtime packages. Just a single NuGet with everything included.</p>
       </div>
       <div class="feature-card">
-        <h4>Pure C#</h4>
+        <h3>Pure C#</h3>
         <p>100% managed code that runs anywhere .NET runs — Windows, Linux, macOS, containers, serverless.</p>
       </div>
       <div class="feature-card">
-        <h4>MIT Licensed</h4>
+        <h3>MIT Licensed</h3>
         <p>Free for commercial and personal use. No restrictions, no royalties, no licensing headaches.</p>
       </div>
       <div class="feature-card">
-        <h4>Fluent API</h4>
+        <h3>Fluent API</h3>
         <p>Chainable methods that read like natural language. Discoverable IntelliSense with clear method names.</p>
       </div>
       <div class="feature-card">
-        <h4>Two-Pass Rendering</h4>
+        <h3>Two-Pass Rendering</h3>
         <p>Automatic page number resolution for accurate TOC links and cross-references. No manual tracking needed.</p>
       </div>
       <div class="feature-card">
-        <h4>Modern .NET</h4>
+        <h3>Modern .NET</h3>
         <p>Targets .NET 8, .NET 9, and .NET 10 with latest language features. Future-proof and actively maintained.</p>
       </div>
     </div>

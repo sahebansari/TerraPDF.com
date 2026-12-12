@@ -7,39 +7,68 @@ layout: base.njk
 
 <div class="container">
   <div class="section-header">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Download</span></nav>
+    <div class="page-eyebrow">Install</div>
     <h1>Get TerraPDF</h1>
-    <p>Free, open-source, and ready to use. Add a pure C# PDF generator to your .NET project in seconds.</p>
+    <p>Free, open-source, and ready to use. Add a pure C# PDF generator to your .NET project in minutes.</p>
   </div>
 
   <div class="content-section">
-    <h2>📦 Install via NuGet</h2>
-    <p>The easiest way to get the TerraPDF .NET PDF library is through NuGet.</p>
-    
-    <div class="install-box">
-      <code class="command">dotnet add package TerraPDF</code>
-      <button type="button" class="btn btn-outline btn-small copy-btn" data-copy-target=".install-box .command">Copy Command</button>
+    <div class="dl-layout">
+      <ol class="steps">
+        <li>
+          <div>
+            <h2>Install the package</h2>
+            <div class="install-box" id="install-command">
+              <code class="command">dotnet add package TerraPDF</code>
+              <button type="button" class="btn btn-outline btn-small copy-btn" data-copy-target="#install-command .command">Copy Command</button>
+            </div>
+            <p class="step-note">Or from the NuGet Package Manager: <code>Install-Package TerraPDF</code></p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h2>Add the namespaces</h2>
+            <pre><code class="language-csharp">using TerraPDF.Core;
+using TerraPDF.Helpers;</code></pre>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h2>Generate your first PDF</h2>
+            <pre><code class="language-csharp">Document.Create(doc =&gt;
+{
+    doc.Page(page =&gt;
+    {
+        page.Size(PageSize.A4);
+        page.Margin(2.5, Unit.Centimetre);
+        page.Content().Text("Hello, PDF").Bold().FontSize(24);
+    });
+}).PublishPdf("hello.pdf");</code></pre>
+            <p class="step-note"><a href="/getting-started/">Continue with the full guide &rarr;</a></p>
+          </div>
+        </li>
+      </ol>
+
+      <aside class="pkg-card" aria-labelledby="pkg-title">
+        <h2 id="pkg-title">Package information</h2>
+        <dl>
+          <div><dt>Package ID</dt><dd><code>TerraPDF</code></dd></div>
+          <div><dt>Latest version</dt><dd><a href="https://www.nuget.org/packages/TerraPDF/" target="_blank" rel="noopener noreferrer">{{ site.version }}</a> <span class="pkg-date">({{ site.releaseDate }})</span></dd></div>
+          <div><dt>Targets</dt><dd>.NET 8, .NET 9, .NET 10</dd></div>
+          <div><dt>Dependencies</dt><dd>None</dd></div>
+          <div><dt>License</dt><dd><a href="https://github.com/sahebansari/TerraPDF/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a></dd></div>
+        </dl>
+        <div class="pkg-actions">
+          <a href="https://www.nuget.org/packages/TerraPDF/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">View on NuGet.org</a>
+          <a href="https://www.nuget.org/packages/TerraPDF/{{ site.version }}" class="btn btn-outline" target="_blank" rel="noopener noreferrer">v{{ site.version }} Download</a>
+        </div>
+      </aside>
     </div>
-    
-    <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap;">
-      <a href="https://www.nuget.org/packages/TerraPDF/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">View on NuGet.org</a>
-      <a href="https://www.nuget.org/packages/TerraPDF/{{ site.version }}" class="btn btn-outline" target="_blank" rel="noopener noreferrer">v{{ site.version }} Download</a>
-    </div>
-    
-    <h3 class="mt-xl">Package Information</h3>
-    <table class="api-table">
-      <tbody>
-        <tr><td><strong>Package ID</strong></td><td><code>TerraPDF</code></td></tr>
-        <tr><td><strong>Latest Version</strong></td><td><a href="https://www.nuget.org/packages/TerraPDF/" target="_blank" rel="noopener noreferrer">{{ site.version }}</a> ({{ site.releaseDate }})</td></tr>
-        <tr><td><strong>Downloads</strong></td><td><a href="https://www.nuget.org/packages/TerraPDF/" target="_blank" rel="noopener noreferrer">View on NuGet</a></td></tr>
-        <tr><td><strong>Target Frameworks</strong></td><td>.NET 8, .NET 9, .NET 10</td></tr>
-        <tr><td><strong>Dependencies</strong></td><td>None — zero dependencies</td></tr>
-        <tr><td><strong>License</strong></td><td><a href="https://github.com/sahebansari/TerraPDF/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a></td></tr>
-      </tbody>
-    </table>
   </div>
 
   <div class="content-section">
-    <h2>🔗 Quick Links</h2>
+    <h2>Quick Links</h2>
     <div class="features-grid">
       <div class="feature-card">
         <h3>GitHub Repository</h3>
@@ -68,7 +97,7 @@ layout: base.njk
   </div>
 
   <div class="content-section">
-    <h2>🔨 Build from Source</h2>
+    <h2>Build from Source</h2>
     <p>Prefer to build from source? Clone and compile TerraPDF yourself:</p>
     
     <pre><code class="language-bash">git clone https://github.com/sahebansari/TerraPDF.git
@@ -89,7 +118,7 @@ dotnet test</code></pre>
   </div>
 
   <div class="content-section">
-    <h2>📋 Version History</h2>
+    <h2>Version History</h2>
     <p>See what's new in each release:</p>
 
      <h3>v2.4.1 - November 29, 2026</h3>
@@ -218,7 +247,7 @@ dotnet test</code></pre>
    </div>
 
   <div class="content-section">
-    <h2>📄 License</h2>
+    <h2>License</h2>
     <p>TerraPDF is released under the <strong>MIT License</strong> — a permissive open-source license that allows:</p>
     <ul class="feature-list">
       <li>Commercial use</li>

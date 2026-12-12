@@ -486,6 +486,61 @@
   }
 
   // ===========================
+  // Docs "On this page" outline: highlight the section being read
+  // ===========================
+  function initDocsToc() {
+    const toc = document.querySelector('.docs-toc');
+    if (!toc) return;
+
+    const byHeading = new Map();
+    toc.querySelectorAll('a[href^="#"]').forEach(link => {
+      const heading = document.getElementById(decodeURIComponent(link.getAttribute('href').slice(1)));
+      if (heading) byHeading.set(heading, link);
+    });
+    if (!byHeading.size) return;
+
+    const headings = Array.from(byHeading.keys());
+    let current = null;
+    let ticking = false;
+
+    function update() {
+      ticking = false;
+      let active = null;
+      for (const heading of headings) {
+        if (heading.getBoundingClientRect().top <= 120) active = heading; else break;
+      }
+      const link = active ? byHeading.get(active) : null;
+      if (link === current) return;
+      if (current) current.classList.remove('active');
+      current = link;
+      if (current) current.classList.add('active');
+    }
+
+    window.addEventListener('scroll', function() {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  }
+
+  // ===========================
+  // Samples: filter cards by level
+  // ===========================
+  function initSampleFilters() {
+    const bar = document.querySelector('.sample-filters');
+    if (!bar) return;
+    bar.hidden = false; // hidden by default so the page is complete without JS
+
+    const cards = Array.from(document.querySelectorAll('.sample-card[data-level]'));
+    bar.addEventListener('click', function(e) {
+      const button = e.target.closest('button[data-filter]');
+      if (!button) return;
+      bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      const filter = button.dataset.filter;
+      cards.forEach(card => { card.hidden = filter !== 'all' && card.dataset.level !== filter; });
+    });
+  }
+
+  // ===========================
   // Initialize Everything
   // ===========================
    function init() {
@@ -499,6 +554,8 @@
      initCodeBlocks();
      initSampleModals();
      initSyntaxHighlighting();
+     initDocsToc();
+     initSampleFilters();
    }
 
   // Run on DOM ready
