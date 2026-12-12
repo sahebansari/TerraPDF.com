@@ -154,7 +154,7 @@
     </nav>
   </header>
 
-    <main id="main-content">
+    <main id="main-content"{% if mainClass %} class="{{ mainClass }}"{% endif %}>
       {% if docPage %}
         {% set current = null %}
         {% for item in docsNavFlat %}
@@ -163,13 +163,43 @@
           {% endif %}
         {% endfor %}
 
+        {% set currentGroup = null %}
+        {% for group in docsNav %}
+          {% for item in group.items %}
+            {% if item.url == page.url %}{% set currentGroup = group.group %}{% endif %}
+          {% endfor %}
+        {% endfor %}
+        {% set pageHeading = current.title if current else title %}
+
+        <div class="container">
+          <div class="section-header">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="/">Home</a>
+              {% if current %}
+                <span class="sep" aria-hidden="true">/</span>
+                {% if page.url == '/docs/' %}
+                  <span aria-current="page">Documentation</span>
+                {% else %}
+                  <a href="/docs/">Documentation</a>
+                  {% if currentGroup %}<span class="sep" aria-hidden="true">/</span><span aria-current="page">{{ currentGroup }}</span>{% endif %}
+                {% endif %}
+              {% else %}
+                <span class="sep" aria-hidden="true">/</span><span aria-current="page">{{ pageHeading }}</span>
+              {% endif %}
+            </nav>
+            <div class="page-eyebrow">{% if currentGroup %}{{ currentGroup }}{% elif current %}Documentation{% else %}Project{% endif %}</div>
+            <h1>{{ pageHeading }}</h1>
+            {% if description %}<p>{{ description }}</p>{% endif %}
+          </div>
+        </div>
+
         <div class="container docs-layout">
           <button type="button" class="docs-sidebar-toggle" aria-expanded="false" aria-controls="docs-sidebar">
             <span aria-hidden="true">☰</span> Browse Documentation
           </button>
 
           <nav class="docs-sidebar" id="docs-sidebar" aria-label="Documentation navigation">
-            <a href="/docs/" class="docs-sidebar-home {% if page.url == '/docs/' %}active{% endif %}">📚 Documentation Home</a>
+            <a href="/docs/" class="docs-sidebar-home {% if page.url == '/docs/' %}active{% endif %}">Documentation Home</a>
             {% for group in docsNav %}
               <div class="docs-sidebar-group">
                 <p class="docs-sidebar-group-title">{{ group.group }}</p>
@@ -177,7 +207,7 @@
                   {% for item in group.items %}
                     <li>
                       <a href="{{ item.url }}" class="docs-sidebar-link{% if item.url == page.url %} active{% endif %}"{% if item.url == page.url %} aria-current="page"{% endif %}>
-                        <span class="docs-sidebar-icon" aria-hidden="true">{{ item.icon }}</span>{{ item.title }}
+                        {{ item.title }}
                       </a>
                     </li>
                   {% endfor %}
@@ -200,6 +230,7 @@
               </div>
             {% endif %}
           </div>
+          <aside class="docs-toc" aria-label="On this page"><!--DOCS_TOC--></aside>
         </div>
       {% else %}
         {{ content | safe }}
@@ -211,12 +242,12 @@
       <div class="footer-section">
         <div class="footer-logo">
           <img src="/images/tp-logo-nav.png" alt="TerraPDF Logo" class="footer-logo-img" width="42" height="32" loading="lazy" decoding="async">
-          <h4>TerraPDF</h4>
+          <h2>TerraPDF</h2>
         </div>
         <p>A lightweight, zero-dependency, pure C# library for generating professional PDF documents.</p>
       </div>
       <div class="footer-section">
-        <h4>Quick Links</h4>
+        <h2>Quick Links</h2>
         <ul>
           <li><a href="/features/">Features</a></li>
           <li><a href="/getting-started/">Getting Started</a></li>
@@ -228,7 +259,7 @@
         </ul>
       </div>
       <div class="footer-section">
-        <h4>Resources</h4>
+        <h2>Resources</h2>
         <ul>
           <li><a href="https://www.nuget.org/packages/TerraPDF/" rel="noopener nofollow noreferrer">NuGet Package</a></li>
           <li><a href="https://github.com/sahebansari/TerraPDF/tree/master/docs" rel="noopener nofollow noreferrer">Full Documentation</a></li>
@@ -240,7 +271,7 @@
         </ul>
       </div>
       <div class="footer-section">
-        <h4>License &amp; Legal</h4>
+        <h2>License &amp; Legal</h2>
         <p>MIT License &mdash; Free for commercial and personal use.</p>
         <ul>
           <li><a href="/privacy/">Privacy Policy</a></li>
