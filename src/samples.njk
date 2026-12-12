@@ -4,345 +4,271 @@ description: Explore real-world TerraPDF samples demonstrating PDF generation, s
 layout: base.njk
 ---
 
-<section class="hero" style="background: linear-gradient(135deg, var(--bg-alt) 0%, var(--bg) 100%); padding: 4rem 2rem;">
-  <div class="container">
-    <div>
-      <h1 class="hero-title">Code Samples & Examples</h1>
-      <p class="tagline">
-        Real-world examples showing how to build PDFs with TerraPDF. From simple reports to complex documents with tables, encryption, and advanced layouts.
-      </p>
-    </div>
+<div class="container">
+  <div class="section-header">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Samples</span></nav>
+    <div class="page-eyebrow">Runnable examples</div>
+    <h1>Code Samples &amp; Examples</h1>
+    <p>Real documents you can run today. Each sample shows the full C# source and the PDF it produces, from simple reports to tables, encryption and advanced layouts.</p>
   </div>
-</section>
 
-<section class="content-section">
-  <div class="container">
-    <div class="samples-grid">
-      <!-- Simple Report -->
-      <div class="sample-card">
-        <div class="sample-header">
-          <h3>01. Simple Report</h3>
-          <span class="sample-tag">Beginner</span>
-        </div>
-        <p class="sample-description">
-          Text formatting, bold/italic/strikethrough, justified paragraphs, horizontal rules, tables with alternating rows, and page numbers.
-        </p>
-        <div class="sample-features">
-          <span class="feature-badge">Text Spans</span>
-          <span class="feature-badge">Tables</span>
-          <span class="feature-badge">Page Numbers</span>
-        </div>
-        <a href="/samples/simple-report/" class="btn btn-outline btn-sm">View Sample</a>
-      </div>
-
-      <!-- Newsletter -->
-      <div class="sample-card">
-        <div class="sample-header">
-          <h3>02. Styled Newsletter</h3>
-          <span class="sample-tag">Intermediate</span>
-        </div>
-        <p class="sample-description">
-          Two-column layouts, colored banners, pull-quote blocks, statistics boxes with borders, and multi-page repeating footers.
-        </p>
-        <div class="sample-features">
-          <span class="feature-badge">Columns & Rows</span>
-          <span class="feature-badge">Styling</span>
-          <span class="feature-badge">Borders</span>
-        </div>
-        <a href="/samples/styled-newsletter/" class="btn btn-outline btn-sm">View Sample</a>
-      </div>
-
-      <!-- Invoice -->
-      <div class="sample-card">
-        <div class="sample-header">
-          <h3>03. Invoice</h3>
-          <span class="sample-tag">Intermediate</span>
-        </div>
-        <p class="sample-description">
-          Multi-page document with 30-row line-items table, repeating header on every page, bill-from/to sections, totals block, and payment terms.
-        </p>
-        <div class="sample-features">
-          <span class="feature-badge">Multi-Page</span>
-          <span class="feature-badge">Table Headers</span>
-          <span class="feature-badge">Images</span>
-        </div>
-        <a href="/samples/invoice/" class="btn btn-outline btn-sm">View Sample</a>
-      </div>
-
-      <!-- Company Profile -->
-      <div class="sample-card">
-        <div class="sample-header">
-          <h3>04. Company Profile</h3>
-          <span class="sample-tag">Intermediate</span>
-        </div>
-        <p class="sample-description">
-          Full-width header banner images, team tables, key metrics, service cards, and multi-page layouts with footer logos.
-        </p>
-        <div class="sample-features">
-          <span class="feature-badge">Images</span>
-          <span class="feature-badge">Metrics</span>
-          <span class="feature-badge">Layout</span>
-        </div>
-        <a href="/samples/company-profile/" class="btn btn-outline btn-sm">View Sample</a>
-      </div>
-
-      <!-- Event Brochure -->
-      <div class="sample-card">
-        <div class="sample-header">
-          <h3>05. Event Brochure</h3>
-          <span class="sample-tag">Intermediate</span>
-        </div>
-        <p class="sample-description">
-          Conference agenda tables, speaker cards in two-column layout, sponsor logos grid, and call-to-action banners.
-        </p>
-        <div class="sample-features">
-          <span class="feature-badge">Agenda</span>
-          <span class="feature-badge">Cards</span>
-          <span class="feature-badge">Sponsors</span>
-        </div>
-        <a href="/samples/event-brochure/" class="btn btn-outline btn-sm">View Sample</a>
-      </div>
-
-      <!-- Product Catalogue -->
-      <div class="sample-card">
-        <div class="sample-header">
-          <h3>06. Product Catalogue</h3>
-          <span class="sample-tag">Advanced</span>
-        </div>
-        <p class="sample-description">
-          Complex multi-page product grid with images, descriptions, pricing, availability status, and category filtering.
-        </p>
-        <div class="sample-features">
-          <span class="feature-badge">Product Grid</span>
-          <span class="feature-badge">Images</span>
-          <span class="feature-badge">Pricing</span>
-        </div>
-        <a href="/samples/product-catalogue/" class="btn btn-outline btn-sm">View Sample</a>
-      </div>
-
-      <!-- Product Catalog Cover -->
-      <div class="sample-card">
-        <div class="sample-header">
-          <h3>07. Product Catalog Cover</h3>
-          <span class="sample-tag">Advanced</span>
-        </div>
-        <p class="sample-description">
-          Professional cover page design with featured products, testimonials, and promotional content layout techniques.
-        </p>
-        <div class="sample-features">
-          <span class="feature-badge">Design</span>
-          <span class="feature-badge">Cover Page</span>
-          <span class="feature-badge">Testimonials</span>
-        </div>
-        <a href="/samples/product-catalog-cover/" class="btn btn-outline btn-sm">View Sample</a>
-      </div>
-
-      <!-- Report with Bookmarks -->
-      <div class="sample-card">
-        <div class="sample-header">
-          <h3>08. Report with Bookmarks</h3>
-          <span class="sample-tag">Advanced</span>
-        </div>
-        <p class="sample-description">
-          Hierarchical bookmark structure with top-level sections, sub-sections, and page-positioned entries for easy PDF navigation.
-        </p>
-        <div class="sample-features">
-          <span class="feature-badge">Bookmarks</span>
-          <span class="feature-badge">Navigation</span>
-          <span class="feature-badge">Hierarchy</span>
-        </div>
-        <a href="/samples/report-with-bookmarks/" class="btn btn-outline btn-sm">View Sample</a>
-      </div>
-
-      <!-- Report with TOC -->
-      <div class="sample-card">
-        <div class="sample-header">
-          <h3>09. Report with Table of Contents</h3>
-          <span class="sample-tag">Advanced</span>
-        </div>
-        <p class="sample-description">
-          Automatic table of contents generation with heading levels (H1-H6), clickable page numbers, and internal links between sections.
-        </p>
-        <div class="sample-features">
-          <span class="feature-badge">TOC</span>
-          <span class="feature-badge">Headings</span>
-          <span class="feature-badge">Links</span>
-        </div>
-        <a href="/samples/report-with-toc/" class="btn btn-outline btn-sm">View Sample</a>
-      </div>
-
-      <!-- Vector Graphics -->
-      <div class="sample-card">
-        <div class="sample-header">
-          <h3>10. Vector Graphics Showcase</h3>
-          <span class="sample-tag">Advanced</span>
-        </div>
-        <p class="sample-description">
-          Demonstrates drawing capabilities including shapes, lines, opacity, baseline-anchored text, and custom vector graphics for data visualization. For canvas images, dashes, arcs, and rotated text, see sample 18.
-        </p>
-        <div class="sample-features">
-          <span class="feature-badge">Graphics</span>
-          <span class="feature-badge">Opacity</span>
-          <span class="feature-badge">Canvas Text</span>
-        </div>
-        <a href="/samples/vector-graphics/" class="btn btn-outline btn-sm">View Sample</a>
-      </div>
-
-      <!-- Unicode Showcase -->
-      <div class="sample-card">
-        <div class="sample-header">
-          <h3>11. Unicode Showcase</h3>
-          <span class="sample-tag">Advanced</span>
-        </div>
-        <p class="sample-description">
-          Comprehensive Unicode and multi-language support, including RTL text, special characters, and various scripts and encodings.
-        </p>
-        <div class="sample-features">
-          <span class="feature-badge">Unicode</span>
-          <span class="feature-badge">RTL</span>
-          <span class="feature-badge">Encoding</span>
-        </div>
-        <a href="/samples/unicode-showcase/" class="btn btn-outline btn-sm">View Sample</a>
-      </div>
-
-      <!-- Encryption Showcase -->
-      <div class="sample-card">
-        <div class="sample-header">
-          <h3>12. Encryption & Security</h3>
-          <span class="sample-tag">Advanced</span>
-        </div>
-        <p class="sample-description">
-          AES-256 password protection by default (with a legacy AES-128 mode) across five scenarios: open password, owner-only, print-only, fully restricted, and legacy compatibility.
-        </p>
-        <div class="sample-features">
-          <span class="feature-badge">Encryption</span>
-          <span class="feature-badge">Permissions</span>
-          <span class="feature-badge">Security</span>
-        </div>
-        <a href="/samples/encryption-showcase/" class="btn btn-outline btn-sm">View Sample</a>
-      </div>
-
-      <!-- Barcodes & QR Codes Showcase -->
-      <div class="sample-card">
-        <div class="sample-header">
-          <h3>13. Barcodes & QR Codes</h3>
-          <span class="sample-tag">Advanced</span>
-        </div>
-        <p class="sample-description">
-          Vector-rendered Code128 barcodes and ISO/IEC 18004 QR codes — captions, custom colours, error correction levels, and placement inside a table cell.
-        </p>
-        <div class="sample-features">
-          <span class="feature-badge">Barcodes</span>
-          <span class="feature-badge">QR Codes</span>
-          <span class="feature-badge">Vector Graphics</span>
-        </div>
-        <a href="/samples/barcodes-and-qr-showcase/" class="btn btn-outline btn-sm">View Sample</a>
-      </div>
-
-      <!-- Custom Font Embedding -->
-      <div class="sample-card">
-        <div class="sample-header">
-          <h3>14. Custom Font Embedding</h3>
-          <span class="sample-tag">Advanced</span>
-        </div>
-        <p class="sample-description">
-          Register a TrueType font with <code>FontFamily.Register</code> and render Cyrillic and Greek text side by side with standard Helvetica, which falls back to &quot;?&quot;.
-        </p>
-        <div class="sample-features">
-          <span class="feature-badge">Custom Fonts</span>
-          <span class="feature-badge">Full Unicode</span>
-          <span class="feature-badge">TrueType</span>
-        </div>
-        <a href="/samples/custom-font-showcase/" class="btn btn-outline btn-sm">View Sample</a>
-      </div>
-
-      <!-- Child Nutrition India Report -->
-      <div class="sample-card">
-        <div class="sample-header">
-          <h3>15. Child Nutrition India Report</h3>
-          <span class="sample-tag">Advanced</span>
-        </div>
-        <p class="sample-description">
-          A full three-page Hindi-language report in Devanagari script — matra reordering, conjunct ligatures, reph, and post-base &#39;ra&#39; forms, all in pure C#.
-        </p>
-        <div class="sample-features">
-          <span class="feature-badge">Devanagari</span>
-          <span class="feature-badge">Multi-Page</span>
-          <span class="feature-badge">Shaping</span>
-        </div>
-        <a href="/samples/child-nutrition-india-report/" class="btn btn-outline btn-sm">View Sample</a>
-      </div>
-
-      <!-- Table Spans & Pagination -->
-      <div class="sample-card">
-        <div class="sample-header">
-          <h3>16. Table Spans &amp; Pagination</h3>
-          <span class="sample-tag">Advanced</span>
-        </div>
-        <p class="sample-description">
-          Column and row spans, spanned cells growing the rows they cover, and tables splitting across pages without ever cutting a row span in half.
-        </p>
-        <div class="sample-features">
-          <span class="feature-badge">Column Span</span>
-          <span class="feature-badge">Row Span</span>
-          <span class="feature-badge">Pagination</span>
-        </div>
-        <a href="/samples/table-spans-showcase/" class="btn btn-outline btn-sm">View Sample</a>
-      </div>
-
-      <!-- Font Subsetting Showcase -->
-      <div class="sample-card">
-        <div class="sample-header">
-          <h3>17. Font Subsetting Showcase</h3>
-          <span class="sample-tag">Advanced</span>
-        </div>
-        <p class="sample-description">
-          Custom fonts now embed only the glyphs a document actually shows, with a composite-glyph closure pass so accented Latin letters and Devanagari conjuncts keep every component they depend on.
-        </p>
-        <div class="sample-features">
-          <span class="feature-badge">Font Subsetting</span>
-          <span class="feature-badge">Custom Fonts</span>
-          <span class="feature-badge">Devanagari</span>
-        </div>
-        <a href="/samples/font-subsetting-showcase/" class="btn btn-outline btn-sm">View Sample</a>
-      </div>
-
-      <!-- Canvas Media Showcase -->
-      <div class="sample-card">
-        <div class="sample-header">
-          <h3>18. Canvas Media Showcase</h3>
-          <span class="sample-tag">Advanced</span>
-        </div>
-        <p class="sample-description">
-          Four pages of canvas media: all five image fit modes from one wide banner, PNG soft-mask transparency, constant-alpha layering, dash patterns and phases, elliptical arcs, pie sectors, and text rotated around its baseline.
-        </p>
-        <div class="sample-features">
-          <span class="feature-badge">Canvas Images</span>
-          <span class="feature-badge">Arcs & Pies</span>
-          <span class="feature-badge">Rotated Text</span>
-        </div>
-        <a href="/samples/canvas-media-showcase/" class="btn btn-outline btn-sm">View Sample</a>
-      </div>
-
-      <!-- Canvas Extras Showcase -->
-      <div class="sample-card">
-        <div class="sample-header">
-          <h3>19. Canvas Extras Showcase</h3>
-          <span class="sample-tag">Advanced</span>
-        </div>
-        <p class="sample-description">
-          Two pages of canvas extras: dashed ellipses, rounded rectangles, pies, and paths, linear and radial gradient fills, clickable links and bookmarks placed from a canvas, and vector QR codes.
-        </p>
-        <div class="sample-features">
-          <span class="feature-badge">Gradients</span>
-          <span class="feature-badge">Canvas Links</span>
-          <span class="feature-badge">QR Codes</span>
-        </div>
-        <a href="/samples/canvas-extras-showcase/" class="btn btn-outline btn-sm">View Sample</a>
-      </div>
-    </div>
+  <div class="sample-filters" role="group" aria-label="Filter samples by level" hidden>
+    <button type="button" data-filter="all" aria-pressed="true">All 19</button>
+    <button type="button" data-filter="beginner" aria-pressed="false">Beginner</button>
+    <button type="button" data-filter="intermediate" aria-pressed="false">Intermediate</button>
+    <button type="button" data-filter="advanced" aria-pressed="false">Advanced</button>
   </div>
-</section>
+
+  <div class="samples-grid">
+      <article class="sample-card" data-level="beginner">
+        <a class="sample-thumb" href="/samples/simple-report/" tabindex="-1" aria-hidden="true">
+          <img src="/images/samples/01.webp" alt="" width="560" height="792" loading="lazy" decoding="async">
+        </a>
+        <span class="sample-tag level-beginner">Beginner</span>
+        <div class="sample-body">
+          <p class="sample-num">Sample 01</p>
+          <h2><a href="/samples/simple-report/">Simple Report</a></h2>
+          <p class="sample-description">Text formatting, bold/italic/strikethrough, justified paragraphs, horizontal rules, tables with alternating rows, and page numbers.</p>
+          <div class="sample-features"><span class="feature-badge">Text Spans</span> <span class="feature-badge">Tables</span> <span class="feature-badge">Page Numbers</span></div>
+          <div class="sample-links"><a href="/samples/simple-report/">View sample &rarr;</a><span>PDF &middot; C#</span></div>
+        </div>
+      </article>
+      <article class="sample-card" data-level="intermediate">
+        <a class="sample-thumb" href="/samples/styled-newsletter/" tabindex="-1" aria-hidden="true">
+          <img src="/images/samples/02.webp" alt="" width="560" height="792" loading="lazy" decoding="async">
+        </a>
+        <span class="sample-tag level-intermediate">Intermediate</span>
+        <div class="sample-body">
+          <p class="sample-num">Sample 02</p>
+          <h2><a href="/samples/styled-newsletter/">Styled Newsletter</a></h2>
+          <p class="sample-description">Two-column layouts, colored banners, pull-quote blocks, statistics boxes with borders, and multi-page repeating footers.</p>
+          <div class="sample-features"><span class="feature-badge">Columns & Rows</span> <span class="feature-badge">Styling</span> <span class="feature-badge">Borders</span></div>
+          <div class="sample-links"><a href="/samples/styled-newsletter/">View sample &rarr;</a><span>PDF &middot; C#</span></div>
+        </div>
+      </article>
+      <article class="sample-card" data-level="intermediate">
+        <a class="sample-thumb" href="/samples/invoice/" tabindex="-1" aria-hidden="true">
+          <img src="/images/samples/03.webp" alt="" width="560" height="792" loading="lazy" decoding="async">
+        </a>
+        <span class="sample-tag level-intermediate">Intermediate</span>
+        <div class="sample-body">
+          <p class="sample-num">Sample 03</p>
+          <h2><a href="/samples/invoice/">Invoice</a></h2>
+          <p class="sample-description">Multi-page document with 30-row line-items table, repeating header on every page, bill-from/to sections, totals block, and payment terms.</p>
+          <div class="sample-features"><span class="feature-badge">Multi-Page</span> <span class="feature-badge">Table Headers</span> <span class="feature-badge">Images</span></div>
+          <div class="sample-links"><a href="/samples/invoice/">View sample &rarr;</a><span>PDF &middot; C#</span></div>
+        </div>
+      </article>
+      <article class="sample-card" data-level="intermediate">
+        <a class="sample-thumb" href="/samples/company-profile/" tabindex="-1" aria-hidden="true">
+          <img src="/images/samples/04.webp" alt="" width="560" height="792" loading="lazy" decoding="async">
+        </a>
+        <span class="sample-tag level-intermediate">Intermediate</span>
+        <div class="sample-body">
+          <p class="sample-num">Sample 04</p>
+          <h2><a href="/samples/company-profile/">Company Profile</a></h2>
+          <p class="sample-description">Full-width header banner images, team tables, key metrics, service cards, and multi-page layouts with footer logos.</p>
+          <div class="sample-features"><span class="feature-badge">Images</span> <span class="feature-badge">Metrics</span> <span class="feature-badge">Layout</span></div>
+          <div class="sample-links"><a href="/samples/company-profile/">View sample &rarr;</a><span>PDF &middot; C#</span></div>
+        </div>
+      </article>
+      <article class="sample-card" data-level="intermediate">
+        <a class="sample-thumb" href="/samples/event-brochure/" tabindex="-1" aria-hidden="true">
+          <img src="/images/samples/05.webp" alt="" width="560" height="792" loading="lazy" decoding="async">
+        </a>
+        <span class="sample-tag level-intermediate">Intermediate</span>
+        <div class="sample-body">
+          <p class="sample-num">Sample 05</p>
+          <h2><a href="/samples/event-brochure/">Event Brochure</a></h2>
+          <p class="sample-description">Conference agenda tables, speaker cards in two-column layout, sponsor logos grid, and call-to-action banners.</p>
+          <div class="sample-features"><span class="feature-badge">Agenda</span> <span class="feature-badge">Cards</span> <span class="feature-badge">Sponsors</span></div>
+          <div class="sample-links"><a href="/samples/event-brochure/">View sample &rarr;</a><span>PDF &middot; C#</span></div>
+        </div>
+      </article>
+      <article class="sample-card" data-level="advanced">
+        <a class="sample-thumb" href="/samples/product-catalogue/" tabindex="-1" aria-hidden="true">
+          <img src="/images/samples/06.webp" alt="" width="560" height="792" loading="lazy" decoding="async">
+        </a>
+        <span class="sample-tag level-advanced">Advanced</span>
+        <div class="sample-body">
+          <p class="sample-num">Sample 06</p>
+          <h2><a href="/samples/product-catalogue/">Product Catalogue</a></h2>
+          <p class="sample-description">Complex multi-page product grid with images, descriptions, pricing, availability status, and category filtering.</p>
+          <div class="sample-features"><span class="feature-badge">Product Grid</span> <span class="feature-badge">Images</span> <span class="feature-badge">Pricing</span></div>
+          <div class="sample-links"><a href="/samples/product-catalogue/">View sample &rarr;</a><span>PDF &middot; C#</span></div>
+        </div>
+      </article>
+      <article class="sample-card" data-level="advanced">
+        <a class="sample-thumb" href="/samples/product-catalog-cover/" tabindex="-1" aria-hidden="true">
+          <img src="/images/samples/07.webp" alt="" width="560" height="792" loading="lazy" decoding="async">
+        </a>
+        <span class="sample-tag level-advanced">Advanced</span>
+        <div class="sample-body">
+          <p class="sample-num">Sample 07</p>
+          <h2><a href="/samples/product-catalog-cover/">Product Catalog Cover</a></h2>
+          <p class="sample-description">Professional cover page design with featured products, testimonials, and promotional content layout techniques.</p>
+          <div class="sample-features"><span class="feature-badge">Design</span> <span class="feature-badge">Cover Page</span> <span class="feature-badge">Testimonials</span></div>
+          <div class="sample-links"><a href="/samples/product-catalog-cover/">View sample &rarr;</a><span>PDF &middot; C#</span></div>
+        </div>
+      </article>
+      <article class="sample-card" data-level="advanced">
+        <a class="sample-thumb" href="/samples/report-with-bookmarks/" tabindex="-1" aria-hidden="true">
+          <img src="/images/samples/08.webp" alt="" width="560" height="792" loading="lazy" decoding="async">
+        </a>
+        <span class="sample-tag level-advanced">Advanced</span>
+        <div class="sample-body">
+          <p class="sample-num">Sample 08</p>
+          <h2><a href="/samples/report-with-bookmarks/">Report with Bookmarks</a></h2>
+          <p class="sample-description">Hierarchical bookmark structure with top-level sections, sub-sections, and page-positioned entries for easy PDF navigation.</p>
+          <div class="sample-features"><span class="feature-badge">Bookmarks</span> <span class="feature-badge">Navigation</span> <span class="feature-badge">Hierarchy</span></div>
+          <div class="sample-links"><a href="/samples/report-with-bookmarks/">View sample &rarr;</a><span>PDF &middot; C#</span></div>
+        </div>
+      </article>
+      <article class="sample-card" data-level="advanced">
+        <a class="sample-thumb" href="/samples/report-with-toc/" tabindex="-1" aria-hidden="true">
+          <img src="/images/samples/09.webp" alt="" width="560" height="792" loading="lazy" decoding="async">
+        </a>
+        <span class="sample-tag level-advanced">Advanced</span>
+        <div class="sample-body">
+          <p class="sample-num">Sample 09</p>
+          <h2><a href="/samples/report-with-toc/">Report with Table of Contents</a></h2>
+          <p class="sample-description">Automatic table of contents generation with heading levels (H1-H6), clickable page numbers, and internal links between sections.</p>
+          <div class="sample-features"><span class="feature-badge">TOC</span> <span class="feature-badge">Headings</span> <span class="feature-badge">Links</span></div>
+          <div class="sample-links"><a href="/samples/report-with-toc/">View sample &rarr;</a><span>PDF &middot; C#</span></div>
+        </div>
+      </article>
+      <article class="sample-card" data-level="advanced">
+        <a class="sample-thumb" href="/samples/vector-graphics/" tabindex="-1" aria-hidden="true">
+          <img src="/images/samples/10.webp" alt="" width="560" height="792" loading="lazy" decoding="async">
+        </a>
+        <span class="sample-tag level-advanced">Advanced</span>
+        <div class="sample-body">
+          <p class="sample-num">Sample 10</p>
+          <h2><a href="/samples/vector-graphics/">Vector Graphics Showcase</a></h2>
+          <p class="sample-description">Demonstrates drawing capabilities including shapes, lines, opacity, baseline-anchored text, and custom vector graphics for data visualization. For canvas images, dashes, arcs, and rotated text, see sample 18.</p>
+          <div class="sample-features"><span class="feature-badge">Graphics</span> <span class="feature-badge">Opacity</span> <span class="feature-badge">Canvas Text</span></div>
+          <div class="sample-links"><a href="/samples/vector-graphics/">View sample &rarr;</a><span>PDF &middot; C#</span></div>
+        </div>
+      </article>
+      <article class="sample-card" data-level="advanced">
+        <a class="sample-thumb" href="/samples/unicode-showcase/" tabindex="-1" aria-hidden="true">
+          <img src="/images/samples/11.webp" alt="" width="560" height="792" loading="lazy" decoding="async">
+        </a>
+        <span class="sample-tag level-advanced">Advanced</span>
+        <div class="sample-body">
+          <p class="sample-num">Sample 11</p>
+          <h2><a href="/samples/unicode-showcase/">Unicode Showcase</a></h2>
+          <p class="sample-description">Comprehensive Unicode and multi-language support, including RTL text, special characters, and various scripts and encodings.</p>
+          <div class="sample-features"><span class="feature-badge">Unicode</span> <span class="feature-badge">RTL</span> <span class="feature-badge">Encoding</span></div>
+          <div class="sample-links"><a href="/samples/unicode-showcase/">View sample &rarr;</a><span>PDF &middot; C#</span></div>
+        </div>
+      </article>
+      <article class="sample-card" data-level="advanced">
+        <a class="sample-thumb" href="/samples/encryption-showcase/" tabindex="-1" aria-hidden="true">
+          <img src="/images/samples/12.webp" alt="" width="560" height="792" loading="lazy" decoding="async">
+        </a>
+        <span class="sample-tag level-advanced">Advanced</span>
+        <div class="sample-body">
+          <p class="sample-num">Sample 12</p>
+          <h2><a href="/samples/encryption-showcase/">Encryption & Security</a></h2>
+          <p class="sample-description">AES-256 password protection by default (with a legacy AES-128 mode) across five scenarios: open password, owner-only, print-only, fully restricted, and legacy compatibility.</p>
+          <div class="sample-features"><span class="feature-badge">Encryption</span> <span class="feature-badge">Permissions</span> <span class="feature-badge">Security</span></div>
+          <div class="sample-links"><a href="/samples/encryption-showcase/">View sample &rarr;</a><span>PDF &middot; C#</span></div>
+        </div>
+      </article>
+      <article class="sample-card" data-level="advanced">
+        <a class="sample-thumb" href="/samples/barcodes-and-qr-showcase/" tabindex="-1" aria-hidden="true">
+          <img src="/images/samples/13.webp" alt="" width="560" height="792" loading="lazy" decoding="async">
+        </a>
+        <span class="sample-tag level-advanced">Advanced</span>
+        <div class="sample-body">
+          <p class="sample-num">Sample 13</p>
+          <h2><a href="/samples/barcodes-and-qr-showcase/">Barcodes & QR Codes</a></h2>
+          <p class="sample-description">Vector-rendered Code128 barcodes and ISO/IEC 18004 QR codes — captions, custom colours, error correction levels, and placement inside a table cell.</p>
+          <div class="sample-features"><span class="feature-badge">Barcodes</span> <span class="feature-badge">QR Codes</span> <span class="feature-badge">Vector Graphics</span></div>
+          <div class="sample-links"><a href="/samples/barcodes-and-qr-showcase/">View sample &rarr;</a><span>PDF &middot; C#</span></div>
+        </div>
+      </article>
+      <article class="sample-card" data-level="advanced">
+        <a class="sample-thumb" href="/samples/custom-font-showcase/" tabindex="-1" aria-hidden="true">
+          <img src="/images/samples/14.webp" alt="" width="560" height="792" loading="lazy" decoding="async">
+        </a>
+        <span class="sample-tag level-advanced">Advanced</span>
+        <div class="sample-body">
+          <p class="sample-num">Sample 14</p>
+          <h2><a href="/samples/custom-font-showcase/">Custom Font Embedding</a></h2>
+          <p class="sample-description">Register a TrueType font with <code>FontFamily.Register</code> and render Cyrillic and Greek text side by side with standard Helvetica, which falls back to &quot;?&quot;.</p>
+          <div class="sample-features"><span class="feature-badge">Custom Fonts</span> <span class="feature-badge">Full Unicode</span> <span class="feature-badge">TrueType</span></div>
+          <div class="sample-links"><a href="/samples/custom-font-showcase/">View sample &rarr;</a><span>PDF &middot; C#</span></div>
+        </div>
+      </article>
+      <article class="sample-card" data-level="advanced">
+        <a class="sample-thumb" href="/samples/child-nutrition-india-report/" tabindex="-1" aria-hidden="true">
+          <img src="/images/samples/15.webp" alt="" width="560" height="792" loading="lazy" decoding="async">
+        </a>
+        <span class="sample-tag level-advanced">Advanced</span>
+        <div class="sample-body">
+          <p class="sample-num">Sample 15</p>
+          <h2><a href="/samples/child-nutrition-india-report/">Child Nutrition India Report</a></h2>
+          <p class="sample-description">A full three-page Hindi-language report in Devanagari script — matra reordering, conjunct ligatures, reph, and post-base &#39;ra&#39; forms, all in pure C#.</p>
+          <div class="sample-features"><span class="feature-badge">Devanagari</span> <span class="feature-badge">Multi-Page</span> <span class="feature-badge">Shaping</span></div>
+          <div class="sample-links"><a href="/samples/child-nutrition-india-report/">View sample &rarr;</a><span>PDF &middot; C#</span></div>
+        </div>
+      </article>
+      <article class="sample-card" data-level="advanced">
+        <a class="sample-thumb" href="/samples/table-spans-showcase/" tabindex="-1" aria-hidden="true">
+          <img src="/images/samples/16.webp" alt="" width="560" height="792" loading="lazy" decoding="async">
+        </a>
+        <span class="sample-tag level-advanced">Advanced</span>
+        <div class="sample-body">
+          <p class="sample-num">Sample 16</p>
+          <h2><a href="/samples/table-spans-showcase/">Table Spans &amp; Pagination</a></h2>
+          <p class="sample-description">Column and row spans, spanned cells growing the rows they cover, and tables splitting across pages without ever cutting a row span in half.</p>
+          <div class="sample-features"><span class="feature-badge">Column Span</span> <span class="feature-badge">Row Span</span> <span class="feature-badge">Pagination</span></div>
+          <div class="sample-links"><a href="/samples/table-spans-showcase/">View sample &rarr;</a><span>PDF &middot; C#</span></div>
+        </div>
+      </article>
+      <article class="sample-card" data-level="advanced">
+        <a class="sample-thumb" href="/samples/font-subsetting-showcase/" tabindex="-1" aria-hidden="true">
+          <img src="/images/samples/17.webp" alt="" width="560" height="792" loading="lazy" decoding="async">
+        </a>
+        <span class="sample-tag level-advanced">Advanced</span>
+        <div class="sample-body">
+          <p class="sample-num">Sample 17</p>
+          <h2><a href="/samples/font-subsetting-showcase/">Font Subsetting Showcase</a></h2>
+          <p class="sample-description">Custom fonts now embed only the glyphs a document actually shows, with a composite-glyph closure pass so accented Latin letters and Devanagari conjuncts keep every component they depend on.</p>
+          <div class="sample-features"><span class="feature-badge">Font Subsetting</span> <span class="feature-badge">Custom Fonts</span> <span class="feature-badge">Devanagari</span></div>
+          <div class="sample-links"><a href="/samples/font-subsetting-showcase/">View sample &rarr;</a><span>PDF &middot; C#</span></div>
+        </div>
+      </article>
+      <article class="sample-card" data-level="advanced">
+        <a class="sample-thumb" href="/samples/canvas-media-showcase/" tabindex="-1" aria-hidden="true">
+          <img src="/images/samples/18.webp" alt="" width="560" height="792" loading="lazy" decoding="async">
+        </a>
+        <span class="sample-tag level-advanced">Advanced</span>
+        <div class="sample-body">
+          <p class="sample-num">Sample 18</p>
+          <h2><a href="/samples/canvas-media-showcase/">Canvas Media Showcase</a></h2>
+          <p class="sample-description">Four pages of canvas media: all five image fit modes from one wide banner, PNG soft-mask transparency, constant-alpha layering, dash patterns and phases, elliptical arcs, pie sectors, and text rotated around its baseline.</p>
+          <div class="sample-features"><span class="feature-badge">Canvas Images</span> <span class="feature-badge">Arcs & Pies</span> <span class="feature-badge">Rotated Text</span></div>
+          <div class="sample-links"><a href="/samples/canvas-media-showcase/">View sample &rarr;</a><span>PDF &middot; C#</span></div>
+        </div>
+      </article>
+      <article class="sample-card" data-level="advanced">
+        <a class="sample-thumb" href="/samples/canvas-extras-showcase/" tabindex="-1" aria-hidden="true">
+          <img src="/images/samples/19.webp" alt="" width="560" height="792" loading="lazy" decoding="async">
+        </a>
+        <span class="sample-tag level-advanced">Advanced</span>
+        <div class="sample-body">
+          <p class="sample-num">Sample 19</p>
+          <h2><a href="/samples/canvas-extras-showcase/">Canvas Extras Showcase</a></h2>
+          <p class="sample-description">Two pages of canvas extras: dashed ellipses, rounded rectangles, pies, and paths, linear and radial gradient fills, clickable links and bookmarks placed from a canvas, and vector QR codes.</p>
+          <div class="sample-features"><span class="feature-badge">Gradients</span> <span class="feature-badge">Canvas Links</span> <span class="feature-badge">QR Codes</span></div>
+          <div class="sample-links"><a href="/samples/canvas-extras-showcase/">View sample &rarr;</a><span>PDF &middot; C#</span></div>
+        </div>
+      </article>
+  </div>
+</div>
 
 <section class="content-section" style="background: var(--bg-alt);">
   <div class="container">
@@ -362,89 +288,3 @@ dotnet run</code></pre>
     </p>
   </div>
 </section>
-
-<style>
-.samples-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2rem;
-  margin: 2rem 0;
-}
-
-.sample-card {
-  background: var(--gradient-card);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 1.5rem;
-  transition: all 0.3s ease;
-}
-
-.sample-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
-  border-color: var(--primary);
-}
-
-.sample-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 1rem;
-}
-
-.sample-header h3 {
-  margin: 0;
-  font-size: 1.1rem;
-  color: var(--primary);
-}
-
-.sample-tag {
-  background: var(--accent);
-  color: #0f172a;
-  padding: 0.25rem 0.75rem;
-  border-radius: 20px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-}
-
-.sample-description {
-  color: var(--text-muted);
-  font-size: 0.95rem;
-  margin: 1rem 0;
-  line-height: 1.5;
-}
-
-.sample-features {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 1rem 0;
-}
-
-.feature-badge {
-  display: inline-block;
-  background: var(--bg-alt);
-  color: var(--primary);
-  padding: 0.25rem 0.5rem;
-  border-radius: 4px;
-  font-size: 0.75rem;
-  font-weight: 500;
-}
-
-.btn-sm {
-  padding: 0.5rem 1rem;
-  font-size: 0.9rem;
-}
-
-.code-block {
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  line-height: 1.6;
-}
-
-.code-block code {
-  display: block;
-  white-space: pre;
-}
-</style>

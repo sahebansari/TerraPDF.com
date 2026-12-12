@@ -125,7 +125,7 @@ module.exports = function(eleventyConfig) {
       const label = (lang && codeWindowLabels[lang]) ||
         (lang ? lang.charAt(0).toUpperCase() + lang.slice(1) : "Code");
 
-      return '<div class="code-window">'
+      return '<div class="code-window" data-theme="dark">'
         + '<div class="code-titlebar">'
         + '<span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>'
         + '<span class="code-titlebar-label">' + label + '</span>'
@@ -133,6 +133,54 @@ module.exports = function(eleventyConfig) {
         + block
         + '</div>';
     });
+  });
+
+  // The docs and sample layouts render the page title as a header band, so the
+  // Markdown's own leading <h1> would be a second one: drop it at build time.
+  eleventyConfig.addTransform("dedupeH1", function (content) {
+    if (!this.page.outputPath || !this.page.outputPath.endsWith(".html")) {
+      return content;
+    }
+    for (const marker of ["class=\"docs-main", "class=\"sample-content\""]) {
+      const at = content.indexOf(marker);
+      if (at === -1) continue;
+      const tagEnd = content.indexOf(">", at);
+      const open = content.indexOf("<h1", tagEnd);
+      const close = open === -1 ? -1 : content.indexOf("</h1>", open);
+      // only when the <h1> is the very first thing inside the container
+      if (open === -1 || close === -1 || content.slice(tagEnd + 1, open).trim() !== "") continue;
+      content = content.slice(0, open) + content.slice(close + 5);
+    }
+    return content;
+  });
+
+  // "On this page" outline for documentation pages: collects the <h2>s of the
+  // rendered page (heading ids come from addHeadingIds above) and fills the
+  // placeholder in the docs layout. Pages with fewer than two headings drop
+  // the whole outline.
+  eleventyConfig.addTransform("docsToc", function (content) {
+    if (!this.page.outputPath || !this.page.outputPath.endsWith(".html")) {
+      return content;
+    }
+    const marker = "<!--DOCS_TOC-->";
+    const at = content.indexOf(marker);
+    if (at === -1) return content;
+
+    const start = content.indexOf('class="docs-main');
+    const region = start === -1 ? "" : content.slice(start, at);
+    const items = [];
+    const re = /<h2 id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g;
+    let m;
+    while ((m = re.exec(region))) {
+      const label = m[2].replace(/<[^>]+>/g, "").trim();
+      if (label) items.push({ id: m[1], label });
+    }
+
+    if (items.length < 2) {
+      return content.replace(/<aside class="docs-toc"[^>]*>\s*<!--DOCS_TOC-->\s*<\/aside>/, "");
+    }
+    const list = items.map((i) => '<li><a href="#' + i.id + '">' + i.label + "</a></li>").join("");
+    return content.replace(marker, '<p class="docs-toc-title">On this page</p><ul>' + list + "</ul>");
   });
 
   // Build year for the footer copyright (evaluated at build time)

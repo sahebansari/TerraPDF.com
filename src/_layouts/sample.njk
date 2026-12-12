@@ -30,12 +30,19 @@ layout: base.njk
   {% endif %}
 {% endfor %}
 
+{% if currentSample %}
+<div class="container">
+  <div class="section-header">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep" aria-hidden="true">/</span><a href="/samples/">Samples</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">{{ currentSample.title }}</span></nav>
+    <div class="page-eyebrow">Sample {{ currentSample.pdf.slice(9, 11) }}</div>
+    <h1>{{ currentSample.title }}</h1>
+    {% if description %}<p>{{ description }}</p>{% endif %}
+  </div>
+</div>
+{% endif %}
+
 <div class="container">
   <div class="content-section">
-    <div class="docs-page-actions">
-      <a href="/samples/" class="back-to-docs">← All Samples</a>
-    </div>
-
     {% if currentSample %}
       <div class="sample-action-bar">
         <button type="button" class="btn btn-outline sample-action-button" data-sample-modal-open="sample-code-modal">
