@@ -124,6 +124,28 @@
       }
     }
 
+    // While a dialog is open, make everything outside it inert. A keydown
+    // handler alone can't trap focus once it moves into the PDF <iframe>
+    // (its key events never reach this document), so inert is what actually
+    // keeps Tab from escaping to the page behind the dialog.
+    let inertedEls = [];
+
+    function inertOutside(modal) {
+      for (let node = modal; node && node !== document.body; node = node.parentElement) {
+        for (const sibling of node.parentElement.children) {
+          if (sibling !== node && !sibling.inert && sibling.tagName !== 'SCRIPT') {
+            sibling.inert = true;
+            inertedEls.push(sibling);
+          }
+        }
+      }
+    }
+
+    function restoreInert() {
+      inertedEls.forEach(el => { el.inert = false; });
+      inertedEls = [];
+    }
+
     function openModal(modal) {
       if (!modal) return;
 
@@ -135,6 +157,7 @@
       activeModal = modal;
       modal.setAttribute('aria-hidden', 'false');
       document.body.classList.add('sample-modal-open');
+      inertOutside(modal);
 
       const firstFocusable = modal.querySelector('button, a, iframe, [tabindex]:not([tabindex="-1"])');
       if (firstFocusable) {
@@ -148,6 +171,7 @@
 
       targetModal.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('sample-modal-open');
+      restoreInert();
       activeModal = null;
 
       if (lastFocused && typeof lastFocused.focus === 'function') {
