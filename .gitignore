@@ -1,4 +1,6 @@
 node_modules/
+.lighthouseci/
+.vs/
 _site/
 .DS_Store
 *.log

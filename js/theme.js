@@ -6,7 +6,8 @@
  */
 (function () {
   'use strict';
-  var stored = localStorage.getItem('terrapdf-theme');
+  var stored = null;
+  try { stored = localStorage.getItem('terrapdf-theme'); } catch (e) { /* storage blocked */ }
   var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   document.documentElement.setAttribute('data-theme', theme);
 })();
