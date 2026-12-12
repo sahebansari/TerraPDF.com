@@ -32,6 +32,12 @@
   --gold-deep: #7a5a06;
   --maroon: #8a1c2b; /* nav underline; echoes the red in the logo */
 
+  /* Scrollbars */
+  --scrollbar-thumb: #b9c6dc;
+  --scrollbar-thumb-hover: var(--primary-light);
+  --scrollbar-thumb-active: var(--primary);
+  --scrollbar-track: transparent;
+
   /* Top-accent bars on cards, heroes and CTAs: blue into gold. */
   --gradient-accent: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 60%, var(--gold) 100%);
 
@@ -135,6 +141,9 @@
   --accent-rose: #f2c45a;
   --gold-deep: #f2c45a;
   --maroon: #d0556a; /* lighter so the underline reads on the dark header */
+  --scrollbar-thumb: #2f466b;
+  --scrollbar-thumb-hover: #4a6fa5;
+  --scrollbar-thumb-active: #6c93c8;
 
   /* Neutrals */
   --text: #f1f5f9;
@@ -3814,4 +3823,65 @@ main {
 /* keep the signature clear of the floating scroll-to-top button */
 .footer-bottom .container {
   padding-right: 5rem;
+}
+
+/* ===========================================
+   Scrollbars
+   Slim, rounded and quiet; the thumb picks up the brand blue on hover.
+   WebKit/Blink get the pseudo-elements (full control over shape); Firefox
+   gets the standard properties. Dark mode and the navy code panels
+   override the --scrollbar-* tokens.
+   =========================================== */
+.code-window,
+.showcase-code,
+.home-hero-code,
+.install-box,
+.sample-modal-dialog {
+  --scrollbar-thumb: #2c4a78;
+  --scrollbar-thumb-hover: #4a77b4;
+  --scrollbar-thumb-active: #7db4f5;
+}
+
+@supports (-moz-appearance: none) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  min-height: 40px;
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-color: var(--scrollbar-thumb);
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--scrollbar-thumb-active);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* narrower inside the small scrolling panels */
+.docs-sidebar::-webkit-scrollbar,
+.docs-toc::-webkit-scrollbar,
+pre::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
 }
