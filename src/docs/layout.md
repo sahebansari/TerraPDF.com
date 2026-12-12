@@ -1,5 +1,5 @@
 ---
-title: "Layout"
+title: "PDF Layout in C#: Column, Row and Table"
 description: "Learn TerraPDF's layout system: Column, Row, and Table for building professional PDF documents."
 layout: base.njk
 docPage: true

@@ -1,6 +1,6 @@
 ---
 title: "TerraPDF for AI Agents"
-description: "A machine-readable TerraPDF contract for AI coding agents: one URL to hand your agent, a skill for coding assistants, PDF tools for agent frameworks and MCP, the full verified API surface, and the mistakes that stop generated code from compiling."
+description: "A machine-readable TerraPDF contract for AI coding agents: one URL to hand your agent, the verified API surface, and the mistakes that break generated code."
 layout: base.njk
 docPage: true
 permalink: /docs/ai-agents/

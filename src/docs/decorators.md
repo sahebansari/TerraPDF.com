@@ -1,5 +1,5 @@
 ---
-title: "Decorators"
+title: "Padding, Borders and Backgrounds for C# PDFs"
 description: "Deep dive into TerraPDF decorators: margin, padding, background, borders, rounded corners, lines, page breaks, and conditional rendering."
 layout: base.njk
 docPage: true

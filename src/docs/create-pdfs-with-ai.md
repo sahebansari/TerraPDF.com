@@ -1,6 +1,6 @@
 ---
 title: "Create PDFs with AI: Step-by-Step"
-description: "A step-by-step guide for creating PDF documents with AI: connect TerraPDF.Mcp to Claude Desktop, VS Code, Cursor, or Claude Code with no code, or build your own .NET agent with TerraPDF.Agents."
+description: "Create PDFs with AI: connect TerraPDF.Mcp to Claude Desktop, VS Code, Cursor or Claude Code with no code, or build a .NET agent with TerraPDF.Agents."
 layout: base.njk
 docPage: true
 permalink: /docs/create-pdfs-with-ai/

@@ -10,7 +10,7 @@ robots: noindex, follow
 
 A free, pure C# library designed for fast and reliable PDF generation.
 
-![TerraPDF](/images/tp-logo.png)
+<img src="/images/tp-logo.png" alt="TerraPDF" width="417" height="320">
 
 [NuGet package](https://www.nuget.org/packages/TerraPDF) · [MIT License](/LICENSE)
 

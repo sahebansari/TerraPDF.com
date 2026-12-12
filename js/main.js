@@ -569,9 +569,28 @@
   // Syntax Highlighting (Highlight.js)
   // ===========================
   function initSyntaxHighlighting() {
-    if (typeof hljs !== 'undefined') {
-      hljs.highlightAll();
+    if (typeof hljs === 'undefined') return;
+
+    // Highlighting every block up front blocks the main thread on pages with
+    // many code samples (the features page has dozens). Highlight each block
+    // when it is about to scroll into view instead.
+    const blocks = Array.from(document.querySelectorAll('pre code:not([data-highlighted])'));
+    if (!blocks.length) return;
+
+    if (!('IntersectionObserver' in window)) {
+      blocks.forEach(block => hljs.highlightElement(block));
+      return;
     }
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        hljs.highlightElement(entry.target);
+      });
+    }, { rootMargin: '600px 0px' });
+
+    blocks.forEach(block => observer.observe(block));
   }
 
 })();

@@ -24,6 +24,7 @@
   "license": "MIT",
   "devDependencies": {
     "@11ty/eleventy": "^3.1.5",
+    "csso": "^5.0.5",
     "html-validate": "^8.29.0"
   }
 }
