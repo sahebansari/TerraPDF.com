@@ -1943,11 +1943,6 @@ a[target="_blank"]::after {
   color: #9db0cc;
 }
 
-.showcase-code .code-titlebar .dots span:nth-child(n),
-.home-hero-code .code-titlebar .dots span:nth-child(n) {
-  background: #3a5278;
-}
-
 .showcase-code pre,
 .showcase-code code.hljs,
 .home-hero-code pre,
@@ -2624,10 +2619,6 @@ main {
   border-bottom: 1px solid #1d3558;
   color: #9db0cc;
   padding: 0.6rem 1rem;
-}
-
-.code-window .code-titlebar .dots span:nth-child(n) {
-  background: #3a5278;
 }
 
 .code-window pre,
@@ -3884,4 +3875,15 @@ main {
 pre::-webkit-scrollbar {
   width: 10px;
   height: 10px;
+}
+
+/* Readable before (or without) syntax highlighting: the navy code windows set their
+   own light base colour; highlight.js then overrides it token by token. */
+.code-window pre,
+.code-window pre code,
+.showcase-code pre,
+.showcase-code pre code,
+.home-hero-code pre,
+.home-hero-code pre code {
+  color: #e6edf7;
 }

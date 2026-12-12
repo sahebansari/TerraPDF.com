@@ -1,6 +1,6 @@
 ---
 title: Canvas Extras Showcase - TerraPDF Sample
-description: Dashed ellipses, rounded rectangles, pies, and paths, linear and radial gradient fills, clickable canvas links and bookmarks, and vector QR codes drawn with the TerraPDF vector canvas.
+description: "Dashed ellipses, rounded rectangles, pies, paths, gradient fills, clickable canvas links, bookmarks and vector QR codes drawn with the TerraPDF canvas."
 layout: sample.njk
 permalink: /samples/canvas-extras-showcase/
 ---

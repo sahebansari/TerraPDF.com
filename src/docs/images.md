@@ -1,6 +1,6 @@
 ---
-title: "Images"
-description: "Embed PNG and JPEG images in TerraPDF PDFs from files, byte arrays, or streams — flowed in a layout or positioned on a vector canvas with fit and crop modes, transparency, and deduplication."
+title: "Add Images to PDF in C#: PNG and JPEG Guide"
+description: "Embed PNG and JPEG images in TerraPDF PDFs from files, bytes or streams, flowed in a layout or placed on a vector canvas with fit and crop modes."
 layout: base.njk
 docPage: true
 permalink: /docs/images/

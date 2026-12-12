@@ -1,6 +1,6 @@
 ---
 title: TerraPDF FAQ - Licensing, Compatibility & Capabilities
-description: "Frequently asked questions about TerraPDF: commercial use under MIT, telemetry, .NET and platform support, FIPS and thread safety, PDF/A status, custom fonts, and how it compares to other C# PDF libraries."
+description: "Answers about TerraPDF: commercial use under MIT, telemetry, .NET support, FIPS, thread safety, PDF/A status, custom fonts and how it compares to other libraries."
 keywords: TerraPDF FAQ, C# PDF library free commercial use, PDF library thread safe, PDF library FIPS, PDF/A C#, C# PDF library comparison, TerraPDF questions
 layout: base.njk
 mainClass: prose-sections
@@ -42,7 +42,7 @@ permalink: /faq/
     <h2>Capabilities &amp; limits</h2>
 
     <h3>Can TerraPDF read, edit, merge, or split existing PDFs?</h3>
-    <p>No — TerraPDF generates new documents only. If you need to manipulate existing PDFs, pair it with a library built for that (for example, PDFsharp). See <a href="/#why-terrapdf">how TerraPDF compares</a>.</p>
+    <p>No — TerraPDF generates new documents only. If you need to manipulate existing PDFs, pair it with a library built for that (for example, PDFsharp). See <a href="#compare">how TerraPDF compares</a>.</p>
 
     <h3>Does TerraPDF support PDF/A or PDF/UA (accessibility)?</h3>
     <p>Not currently. Generated documents are standard PDF 1.7 (or PDF 2.0 when AES-256 encryption is enabled) without archival or tagged-accessibility conformance. If PDF/A is a blocker for you, please say so on <a href="https://github.com/sahebansari/TerraPDF/issues" target="_blank" rel="noopener noreferrer">GitHub issues</a> — demand drives prioritization.</p>
@@ -63,71 +63,9 @@ permalink: /faq/
     <h3>How do I report a security vulnerability?</h3>
     <p>Please don't file a public issue. Use <a href="{{ site.securityAdvisoryUrl }}" target="_blank" rel="noopener noreferrer">GitHub private vulnerability reporting</a>. Response-time targets are published in the <a href="/security/">security policy</a>.</p>
 
-    <h3>How does TerraPDF compare to QuestPDF, iText, or PDFsharp?</h3>
-    <p>Short version: TerraPDF is the lightweight, MIT-licensed, zero-dependency option for code-first document <em>generation</em>. QuestPDF offers richer rendering with commercial tiers and native assets; iText is a commercial-grade toolkit for enterprise PDF workflows under AGPL/commercial licensing; PDFsharp is lower-level drawing and manipulation. The <a href="/#why-terrapdf">homepage comparison table</a> has the full breakdown.</p>
+    <h3 id="compare">How does TerraPDF compare to QuestPDF, iText, or PDFsharp?</h3>
+    <p>Short version: TerraPDF is the lightweight, MIT-licensed, zero-dependency option for code-first document <em>generation</em>. QuestPDF offers richer rendering with commercial tiers and native assets; iText is a commercial-grade toolkit for enterprise PDF workflows under AGPL/commercial licensing; PDFsharp is lower-level drawing and manipulation. The <a href="/features/">features overview</a> lists everything TerraPDF does.</p>
   </div>
 </div>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Is TerraPDF really free for commercial use?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. TerraPDF is MIT-licensed with no dual licensing, no tiers, and no fees per developer, server, document, or SaaS deployment. You can use, modify, and redistribute it in closed-source commercial products." }
-    },
-    {
-      "@type": "Question",
-      "name": "Does TerraPDF collect telemetry or make network calls?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. The library performs no network I/O — no telemetry, no license checks, no downloads. PDF generation is fully in-memory, making TerraPDF safe for air-gapped environments." }
-    },
-    {
-      "@type": "Question",
-      "name": "Which .NET versions and platforms are supported?",
-      "acceptedAnswer": { "@type": "Answer", "text": "TerraPDF targets .NET 8, .NET 9, and .NET 10 and runs on Windows, Linux, and macOS, including containers and serverless platforms. It is pure C# with no native binaries, so behavior is identical across platforms." }
-    },
-    {
-      "@type": "Question",
-      "name": "Is TerraPDF thread-safe?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Generate as many documents in parallel as you like, using one document per thread or request. Treat each individual document build as single-threaded rather than sharing a document builder across threads." }
-    },
-    {
-      "@type": "Question",
-      "name": "Is the encryption FIPS-compliant?",
-      "acceptedAnswer": { "@type": "Answer", "text": "TerraPDF implements no cryptographic primitives of its own. AES and SHA-2 operations use .NET's System.Security.Cryptography, which delegates to platform crypto libraries, so TerraPDF inherits the FIPS configuration of your OS and runtime." }
-    },
-    {
-      "@type": "Question",
-      "name": "Can TerraPDF read, edit, merge, or split existing PDFs?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No — TerraPDF generates new documents only. For manipulating existing PDFs, pair it with a library built for that purpose, such as PDFsharp." }
-    },
-    {
-      "@type": "Question",
-      "name": "Does TerraPDF support PDF/A or PDF/UA?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Not currently. Output is standard PDF 1.7, or PDF 2.0 when AES-256 encryption is enabled, without archival or tagged-accessibility conformance." }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I embed custom fonts or render CJK, Cyrillic, or Arabic text?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Not yet. TerraPDF uses the built-in standard fonts (Helvetica, Times, Courier) with WinAnsi coverage: printable ASCII, Windows-1252 typographic characters, and Latin-1 accented characters. Metadata and bookmarks support full Unicode via UTF-16." }
-    },
-    {
-      "@type": "Question",
-      "name": "Can TerraPDF convert HTML to PDF?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No, by design. TerraPDF is a code-first layout engine using a fluent C# API. For HTML conversion, a wkhtmltopdf- or Chromium-based tool is a better fit." }
-    },
-    {
-      "@type": "Question",
-      "name": "How is TerraPDF versioned and supported?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Releases follow Semantic Versioning with a public changelog. The latest 1.x release receives fixes and security patches, and work is tracked publicly on GitHub issues." }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I report a security vulnerability?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Use GitHub private vulnerability reporting rather than filing a public issue. Response-time targets are published in the security policy at terrapdf.com/security." }
-    }
-  ]
-}
-</script>
+<script type="application/ld+json" id="faq-jsonld">{}</script>

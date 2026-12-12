@@ -1,5 +1,5 @@
 ---
-title: "Text & Spans"
+title: "Text Styling and Spans in C# PDFs"
 description: "Master text styling in TerraPDF: bold, italic, underline, strikethrough, font size, colors, line height, and multi-span formatting."
 layout: base.njk
 docPage: true

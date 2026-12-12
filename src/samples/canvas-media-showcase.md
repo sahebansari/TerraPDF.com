@@ -1,6 +1,6 @@
 ---
 title: Canvas Media Showcase - TerraPDF Sample
-description: Position images on the TerraPDF vector canvas with five fit modes, plus PNG soft-mask transparency, constant alpha, dash patterns, elliptical arcs, pie sectors, and rotated text.
+description: "Place images on the TerraPDF vector canvas with five fit modes, PNG soft-mask transparency, constant alpha, dash patterns, arcs, pie sectors and rotated text."
 layout: sample.njk
 permalink: /samples/canvas-media-showcase/
 ---

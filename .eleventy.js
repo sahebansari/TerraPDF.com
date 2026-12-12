@@ -1,5 +1,6 @@
 const fs = require("fs");
 const path = require("path");
+const seo = require("./eleventy-seo.js");
 
 module.exports = function(eleventyConfig) {
   // Passthrough copy for static assets
@@ -182,6 +183,29 @@ module.exports = function(eleventyConfig) {
     const list = items.map((i) => '<li><a href="#' + i.id + '">' + i.label + "</a></li>").join("");
     return content.replace(marker, '<p class="docs-toc-title">On this page</p><ul>' + list + "</ul>");
   });
+
+  // Structured data generated from the rendered page (FAQPage, BreadcrumbList)
+  eleventyConfig.addTransform("seoJsonLd", function (content) {
+    if (!this.page.outputPath || !this.page.outputPath.endsWith(".html")) {
+      return content;
+    }
+    return seo.breadcrumbJsonLd(seo.faqJsonLd(content), seo.ORIGIN + this.page.url);
+  });
+
+  // Minify the stylesheet in the production output only; the source stays
+  // readable and "serve"/"watch" keep serving it unminified.
+  eleventyConfig.on("eleventy.after", ({ runMode }) => {
+    if (runMode !== "build") return;
+    const file = path.join(__dirname, "_site", "css", "style.css");
+    if (!fs.existsSync(file)) return;
+    const csso = require("csso");
+    const minified = csso.minify(fs.readFileSync(file, "utf8"), { restructure: false }).css;
+    fs.writeFileSync(file, minified);
+  });
+
+  // security.txt must carry an Expires under a year out; derive it from the
+  // build date so a periodic rebuild keeps it valid.
+  eleventyConfig.addNunjucksGlobal("securityExpires", new Date(Date.now() + 330 * 24 * 3600 * 1000).toISOString());
 
   // Build year for the footer copyright (evaluated at build time)
   eleventyConfig.addNunjucksGlobal("buildYear", new Date().getFullYear());

@@ -1,6 +1,6 @@
 ---
-title: "Colors"
-description: "Full Material Design color palette reference for TerraPDF."
+title: "Material Design Colors for C# PDF Documents"
+description: "Full Material Design color palette reference for TerraPDF: every named color and shade, with darken and lighten variants for C# PDF documents."
 layout: base.njk
 docPage: true
 permalink: /docs/colors/

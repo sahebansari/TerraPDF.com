@@ -34,8 +34,10 @@
   <meta property="og:url" content="{{ resolvedCanonicalUrl }}">
   <meta property="og:title" content="{{ pageTitle }}">
   <meta property="og:description" content="{{ description or 'TerraPDF - A lightweight, zero-dependency, pure C# library for generating professional PDF documents. Fast, free, and easy to use.' }}">
-  <meta property="og:image" content="https://terrapdf.com/images/tp-logo.png">
-  <meta property="og:image:alt" content="TerraPDF PDF generation library logo">
+  <meta property="og:image" content="https://terrapdf.com/images/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TerraPDF: create clean PDFs directly from C#">
   <meta property="og:site_name" content="TerraPDF">
   
   <!-- Twitter -->
@@ -43,8 +45,8 @@
   <meta name="twitter:url" content="{{ resolvedCanonicalUrl }}">
   <meta name="twitter:title" content="{{ pageTitle }}">
   <meta name="twitter:description" content="{{ description or 'TerraPDF - A lightweight, zero-dependency, pure C# library for generating professional PDF documents.' }}">
-  <meta name="twitter:image" content="https://terrapdf.com/images/tp-logo.png">
-  <meta name="twitter:image:alt" content="TerraPDF logo">
+  <meta name="twitter:image" content="https://terrapdf.com/images/og-card.jpg">
+  <meta name="twitter:image:alt" content="TerraPDF: create clean PDFs directly from C#">
   
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
@@ -59,13 +61,7 @@
         started before the head even finishes parsing, instead of behind the
         stylesheets, so it doesn't visibly pop in after the rest of the
         header has already painted. -->
-   <link rel="preload" href="/images/tp-logo-nav.png" as="image" fetchpriority="high">
-
-   <!-- The only third-party origin the page ever contacts (async gtag.js +
-        the analytics beacons it sends). Preconnecting lets the browser do
-        the DNS/TLS handshake ahead of time instead of when the async
-        script tag is finally reached. -->
-   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+   <link rel="preload" href="/images/tp-logo-nav.webp" as="image" type="image/webp" fetchpriority="high">
 
     <!-- Stylesheets -->
     <!-- No web fonts: --font-sans/--font-mono in style.css resolve to the OS's
@@ -85,12 +81,14 @@
     <script src="/js/vendor/highlight.min.js" defer></script>
     <script src="/js/main.js" defer></script>
 
-<!-- Google tag (gtag.js) — cookieless: Consent Mode defaults (set in analytics.js)
+<!-- Google tag — cookieless: Consent Mode defaults (set in analytics.js). gtag.js itself
+     is injected by analytics.js once the page is idle, so it never competes with rendering.
      deny all storage, so no analytics or advertising cookies are ever set. See /privacy/. -->
 <script src="/js/analytics.js"></script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-RZQ8PWHNLP"></script>
   
-  <!-- Structured Data / JSON-LD -->
+  <!-- Structured Data / JSON-LD. FAQPage and BreadcrumbList are generated at build
+       time from the rendered page (eleventy-seo.js). -->
+  {% if page.url == '/' or page.url == '/download/' %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -105,10 +103,10 @@
     },
     "description": "A lightweight, zero-dependency, pure C# library for generating professional PDFs with layout, tables, images, links, bookmarks, vector graphics, WinAnsi text, and AES-256 encryption.",
     "keywords": "{{ keywords or defaultKeywords }}",
-    "url": "https://github.com/sahebansari/TerraPDF",
+    "url": "https://terrapdf.com/",
     "downloadUrl": "https://www.nuget.org/packages/TerraPDF/",
-    "screenshot": "https://terrapdf.com/images/tp-logo.png",
-    "sameAs": ["https://github.com/sahebansari/TerraPDF"],
+    "screenshot": "https://terrapdf.com/images/og-card.jpg",
+    "sameAs": ["https://github.com/sahebansari/TerraPDF", "https://www.nuget.org/packages/TerraPDF/"],
     "author": {
       "@type": "Person",
       "name": "Saheb Ansari"
@@ -119,6 +117,31 @@
     "license": "https://github.com/sahebansari/TerraPDF/blob/master/LICENSE"
   }
   </script>
+  {% endif %}
+  {% if page.url == '/' %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://terrapdf.com/#organization",
+        "name": "TerraPDF",
+        "url": "https://terrapdf.com/",
+        "logo": "https://terrapdf.com/images/tp-logo.png",
+        "sameAs": ["https://github.com/sahebansari/TerraPDF", "https://www.nuget.org/packages/TerraPDF/"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://terrapdf.com/#website",
+        "url": "https://terrapdf.com/",
+        "name": "TerraPDF",
+        "publisher": { "@id": "https://terrapdf.com/#organization" }
+      }
+    ]
+  }
+  </script>
+  {% endif %}
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -133,7 +156,7 @@
   <header class="site-nav-sticky">
     <nav class="container nav-wrapper" aria-label="Main navigation">
       <a href="/" class="logo">
-        <img src="/images/tp-logo-nav.png" alt="TerraPDF Logo" class="logo-img" width="52" height="40" fetchpriority="high" decoding="async">
+        <img src="/images/tp-logo-nav.webp" alt="TerraPDF Logo" class="logo-img" width="52" height="40" fetchpriority="high" decoding="async">
         <span class="logo-text"></span>
       </a>
       <ul class="nav-links">
@@ -181,7 +204,8 @@
                   <span aria-current="page">Documentation</span>
                 {% else %}
                   <a href="/docs/">Documentation</a>
-                  {% if currentGroup %}<span class="sep" aria-hidden="true">/</span><span aria-current="page">{{ currentGroup }}</span>{% endif %}
+                  {% if currentGroup %}<span class="sep" aria-hidden="true">/</span><span>{{ currentGroup }}</span>{% endif %}
+                  <span class="sep" aria-hidden="true">/</span><span aria-current="page">{{ pageHeading }}</span>
                 {% endif %}
               {% else %}
                 <span class="sep" aria-hidden="true">/</span><span aria-current="page">{{ pageHeading }}</span>
@@ -241,7 +265,7 @@
     <div class="container footer-main">
       <div class="footer-brand">
         <a href="/" class="footer-logo" aria-label="TerraPDF home">
-          <span class="footer-logo-tile"><img src="/images/tp-logo-nav.png" alt="" width="42" height="32" loading="lazy" decoding="async"></span>
+          <span class="footer-logo-tile"><img src="/images/tp-logo-nav.webp" alt="" width="42" height="32" loading="lazy" decoding="async"></span>
           <span class="footer-wordmark">Terra<span>PDF</span></span>
         </a>
         <p class="footer-tagline">A lightweight, zero-dependency, pure C# library for generating professional PDF documents.</p>

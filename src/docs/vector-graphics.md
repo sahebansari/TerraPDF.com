@@ -1,6 +1,6 @@
 ---
-title: "Vector Graphics"
-description: "Draw TerraPDF vector graphics with the Canvas API: lines, dashed strokes, rectangles, circles, ellipses, paths, arcs, pie sectors, gradients, positioned images, rotated text, links, bookmarks, QR codes, grids, and charts."
+title: "Vector Graphics and Charts in C# PDFs"
+description: "Draw vector graphics with the TerraPDF Canvas API: lines, shapes, paths, arcs, gradients, positioned images, rotated text, QR codes, grids and charts."
 layout: base.njk
 docPage: true
 permalink: /docs/vector-graphics/
