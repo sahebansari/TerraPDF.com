@@ -34,10 +34,8 @@
   <meta property="og:url" content="{{ resolvedCanonicalUrl }}">
   <meta property="og:title" content="{{ pageTitle }}">
   <meta property="og:description" content="{{ description or 'TerraPDF - A lightweight, zero-dependency, pure C# library for generating professional PDF documents. Fast, free, and easy to use.' }}">
-  <meta property="og:image" content="https://terrapdf.com/images/og-card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="TerraPDF: create clean PDFs directly from C#">
+  <meta property="og:image" content="https://terrapdf.com/images/tp-logo.png">
+  <meta property="og:image:alt" content="TerraPDF PDF generation library logo">
   <meta property="og:site_name" content="TerraPDF">
   
   <!-- Twitter -->
@@ -45,17 +43,23 @@
   <meta name="twitter:url" content="{{ resolvedCanonicalUrl }}">
   <meta name="twitter:title" content="{{ pageTitle }}">
   <meta name="twitter:description" content="{{ description or 'TerraPDF - A lightweight, zero-dependency, pure C# library for generating professional PDF documents.' }}">
-  <meta name="twitter:image" content="https://terrapdf.com/images/og-card.png">
-  <meta name="twitter:image:alt" content="TerraPDF: create clean PDFs directly from C#">
+  <meta name="twitter:image" content="https://terrapdf.com/images/tp-logo.png">
+  <meta name="twitter:image:alt" content="TerraPDF logo">
   
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/images/favicon/favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon/android-chrome-192x192.png">
     <link rel="icon" type="image/png" sizes="512x512" href="/images/favicon/android-chrome-512x512.png">
     <link rel="manifest" href="/images/favicon/site.webmanifest">
+
+   <!-- Nav logo is the first image in the DOM on every page; preloading it
+        (on top of fetchpriority=high on the <img> itself) gets the request
+        started before the head even finishes parsing, instead of behind the
+        stylesheets, so it doesn't visibly pop in after the rest of the
+        header has already painted. -->
+   <link rel="preload" href="/images/tp-logo-nav.png" as="image" fetchpriority="high">
 
    <!-- The only third-party origin the page ever contacts (async gtag.js +
         the analytics beacons it sends). Preconnecting lets the browser do
@@ -103,7 +107,7 @@
     "keywords": "{{ keywords or defaultKeywords }}",
     "url": "https://github.com/sahebansari/TerraPDF",
     "downloadUrl": "https://www.nuget.org/packages/TerraPDF/",
-    "screenshot": "https://terrapdf.com/images/og-card.png",
+    "screenshot": "https://terrapdf.com/images/tp-logo.png",
     "sameAs": ["https://github.com/sahebansari/TerraPDF"],
     "author": {
       "@type": "Person",
@@ -128,9 +132,9 @@
   </div>
   <header class="site-nav-sticky">
     <nav class="container nav-wrapper" aria-label="Main navigation">
-      <a href="/" class="logo" aria-label="TerraPDF home">
-        <svg class="logo-mark" viewBox="0 0 71 57" width="46" height="37" aria-hidden="true" focusable="false"><g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path class="t" d="M7 13H33M27 7l6 6-6 6M20 13V50"/><path class="p" d="M47 50V13H52a12 12 0 0 1 0 24H47"/></g></svg>
-        <span class="logo-text" aria-hidden="true">Terra<span>PDF</span></span>
+      <a href="/" class="logo">
+        <img src="/images/tp-logo-nav.png" alt="TerraPDF Logo" class="logo-img" width="52" height="40" fetchpriority="high" decoding="async">
+        <span class="logo-text"></span>
       </a>
       <ul class="nav-links">
         <li><a href="/" {% if page.url | isActiveNav("/") %}class="active" aria-current="page"{% endif %}>Home</a></li>
@@ -206,7 +210,7 @@
     <div class="container footer-content">
       <div class="footer-section">
         <div class="footer-logo">
-          <svg class="logo-mark" viewBox="0 0 71 57" width="46" height="37" aria-hidden="true" focusable="false"><g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path class="t" d="M7 13H33M27 7l6 6-6 6M20 13V50"/><path class="p" d="M47 50V13H52a12 12 0 0 1 0 24H47"/></g></svg>
+          <img src="/images/tp-logo-nav.png" alt="TerraPDF Logo" class="footer-logo-img" width="42" height="32" loading="lazy" decoding="async">
           <h4>TerraPDF</h4>
         </div>
         <p>A lightweight, zero-dependency, pure C# library for generating professional PDF documents.</p>
