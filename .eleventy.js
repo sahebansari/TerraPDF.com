@@ -8,7 +8,8 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("images");
   eleventyConfig.addPassthroughCopy("samples");
   eleventyConfig.addPassthroughCopy("sample-codes");
-  eleventyConfig.addPassthroughCopy("favicon.ico");
+  // Browsers request /favicon.ico regardless of the <link> tags
+  eleventyConfig.addPassthroughCopy({"images/favicon/favicon.ico": "favicon.ico"});
   eleventyConfig.addPassthroughCopy({"robots.txt": "robots.txt"});
   eleventyConfig.addPassthroughCopy("LICENSE");
 

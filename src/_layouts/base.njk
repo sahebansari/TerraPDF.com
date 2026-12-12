@@ -14,8 +14,10 @@
   {% set defaultKeywords = 'C# PDF library, .NET PDF library, .NET PDF generator, PDF generation in C#, create PDF in C#, generate PDF C#, PDF document generation, open source PDF library, free C# PDF library, NuGet PDF package, fluent PDF API, code-first PDF generation, PDF layout engine, PDF reports, invoice PDF generation, PDF tables, PDF images, PDF bookmarks, PDF metadata, PDF encryption, AES-256 PDF, pure C# PDF, zero dependency PDF library, ASP.NET Core PDF generation, TerraPDF' %}
   
   <!-- Primary Meta Tags -->
-  <title>{{ title }}</title>
-  <meta name="title" content="{{ title }}">
+  {# Brand once: titles that already name TerraPDF are used as-is, others get the suffix. #}
+  {% set pageTitle = title if ('TerraPDF' in title) else (title + ' - TerraPDF') %}
+  <title>{{ pageTitle }}</title>
+  <meta name="title" content="{{ pageTitle }}">
   <meta name="description" content="{{ description or 'TerraPDF is a lightweight, zero-dependency, pure C# library for generating professional PDF 1.7 documents. Fast, free, and easy to use.' }}">
   <meta name="keywords" content="{{ keywords or defaultKeywords }}">
   <meta name="author" content="Saheb Ansari">
@@ -30,7 +32,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="{{ resolvedCanonicalUrl }}">
-  <meta property="og:title" content="{{ title }} | TerraPDF">
+  <meta property="og:title" content="{{ pageTitle }}">
   <meta property="og:description" content="{{ description or 'TerraPDF - A lightweight, zero-dependency, pure C# library for generating professional PDF documents. Fast, free, and easy to use.' }}">
   <meta property="og:image" content="https://terrapdf.com/images/tp-logo.png">
   <meta property="og:image:alt" content="TerraPDF PDF generation library logo">
@@ -39,7 +41,7 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="{{ resolvedCanonicalUrl }}">
-  <meta name="twitter:title" content="{{ title }} | TerraPDF">
+  <meta name="twitter:title" content="{{ pageTitle }}">
   <meta name="twitter:description" content="{{ description or 'TerraPDF - A lightweight, zero-dependency, pure C# library for generating professional PDF documents.' }}">
   <meta name="twitter:image" content="https://terrapdf.com/images/tp-logo.png">
   <meta name="twitter:image:alt" content="TerraPDF logo">

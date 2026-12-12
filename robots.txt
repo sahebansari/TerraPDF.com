@@ -14,10 +14,3 @@ Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /docs/ai-agents.md
 
-# Disallow admin and private paths (if any)
-Disallow: /_site/
-Disallow: /_includes/
-Disallow: /_layouts/
-Disallow: /node_modules/
-Disallow: /.github/
-Disallow: /sample-codes/

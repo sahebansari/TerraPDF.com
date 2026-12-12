@@ -19,16 +19,24 @@
       const targetId = button.getAttribute('data-copy') || button.getAttribute('href');
       let textToCopy = '';
 
-      // If data-copy-target is set, copy from that element's text content
+      // Auto-generated code-block buttons live inside their <pre>: read that
+      // block directly instead of going through an id.
       const targetSelector = button.getAttribute('data-copy-target');
-      if (targetSelector) {
-        const targetEl = document.querySelector(targetSelector);
+      const ownCode = button.classList.contains('copy-code-btn')
+        ? button.closest('pre')?.querySelector('code')
+        : null;
+      if (ownCode) {
+        textToCopy = ownCode.textContent.trim();
+      } else if (targetSelector) {
+        let targetEl = null;
+        try { targetEl = document.querySelector(targetSelector); } catch (err) { /* invalid selector */ }
         if (targetEl) {
           textToCopy = targetEl.textContent.trim();
         }
       } else if (targetId && targetId.startsWith('#')) {
         // Copy from element with matching ID
-        const targetEl = document.querySelector(targetId);
+        let targetEl = null;
+        try { targetEl = document.querySelector(targetId); } catch (err) { /* invalid selector */ }
         if (targetEl) {
           textToCopy = targetEl.textContent.trim();
         }
@@ -116,6 +124,28 @@
       }
     }
 
+    // While a dialog is open, make everything outside it inert. A keydown
+    // handler alone can't trap focus once it moves into the PDF <iframe>
+    // (its key events never reach this document), so inert is what actually
+    // keeps Tab from escaping to the page behind the dialog.
+    let inertedEls = [];
+
+    function inertOutside(modal) {
+      for (let node = modal; node && node !== document.body; node = node.parentElement) {
+        for (const sibling of node.parentElement.children) {
+          if (sibling !== node && !sibling.inert && sibling.tagName !== 'SCRIPT') {
+            sibling.inert = true;
+            inertedEls.push(sibling);
+          }
+        }
+      }
+    }
+
+    function restoreInert() {
+      inertedEls.forEach(el => { el.inert = false; });
+      inertedEls = [];
+    }
+
     function openModal(modal) {
       if (!modal) return;
 
@@ -127,6 +157,7 @@
       activeModal = modal;
       modal.setAttribute('aria-hidden', 'false');
       document.body.classList.add('sample-modal-open');
+      inertOutside(modal);
 
       const firstFocusable = modal.querySelector('button, a, iframe, [tabindex]:not([tabindex="-1"])');
       if (firstFocusable) {
@@ -140,6 +171,7 @@
 
       targetModal.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('sample-modal-open');
+      restoreInert();
       activeModal = null;
 
       if (lastFocused && typeof lastFocused.focus === 'function') {
@@ -161,8 +193,29 @@
     });
 
     document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && activeModal) {
+      if (!activeModal) return;
+      if (e.key === 'Escape') {
         closeModal(activeModal);
+        return;
+      }
+      if (e.key !== 'Tab') return;
+
+      // Keep Tab / Shift+Tab inside the open dialog.
+      const focusable = Array.from(activeModal.querySelectorAll(
+        'button:not([disabled]), a[href], iframe, [tabindex]:not([tabindex="-1"])'
+      ));
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!activeModal.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      } else if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     });
   }
@@ -189,12 +242,18 @@
 
   // Show temporary feedback message on button
   function showCopyFeedback(button, message) {
-    const originalText = button.textContent;
+    // Remember the real label once, so rapid repeat clicks can't capture the
+    // temporary "Copied!" text as the original.
+    if (button.dataset.originalLabel === undefined) {
+      button.dataset.originalLabel = button.textContent;
+    }
     button.textContent = message;
     button.classList.add('copied');
 
-    setTimeout(() => {
-      button.textContent = originalText;
+    clearTimeout(button._copyTimer);
+    button._copyTimer = setTimeout(() => {
+      button.textContent = button.dataset.originalLabel;
+      delete button.dataset.originalLabel;
       button.classList.remove('copied');
     }, 2000);
   }
@@ -218,13 +277,13 @@
     toggle.addEventListener('click', function () {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('terrapdf-theme', next);
+      try { localStorage.setItem('terrapdf-theme', next); } catch (err) { /* storage blocked */ }
       applyState(next);
     });
 
     // Keep an unmodified toggle in sync with OS-level theme changes
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
-      if (localStorage.getItem('terrapdf-theme')) return;
+      try { if (localStorage.getItem('terrapdf-theme')) return; } catch (err) { /* storage blocked */ }
       const theme = e.matches ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', theme);
       applyState(theme);
@@ -354,30 +413,22 @@
       document.body.classList.remove('keyboard-nav');
     });
 
-    // Trap focus in mobile menu when open
-    const menuToggle = document.querySelector('.mobile-menu-toggle');
+    // Trap focus in the mobile menu while it is open. One delegated listener,
+    // registered once, instead of new ones on every menu open.
     const navLinks = document.querySelector('.nav-links');
-
-     if (menuToggle && navLinks) {
-       menuToggle.addEventListener('click', function() {
-         if (navLinks.classList.contains('active')) {
-           // Trap focus inside menu
-           const firstLink = navLinks.querySelector('a');
-           const lastLink = Array.from(navLinks.querySelectorAll('a')).pop();
-
-          firstLink.addEventListener('keydown', function trapFirst(e) {
-            if (e.key === 'Tab' && e.shiftKey) {
-              e.preventDefault();
-              lastLink.focus();
-            }
-          });
-
-          lastLink.addEventListener('keydown', function trapLast(e) {
-            if (e.key === 'Tab' && !e.shiftKey) {
-              e.preventDefault();
-              firstLink.focus();
-            }
-          });
+    if (navLinks) {
+      navLinks.addEventListener('keydown', function(e) {
+        if (e.key !== 'Tab' || !navLinks.classList.contains('active')) return;
+        const links = navLinks.querySelectorAll('a');
+        if (!links.length) return;
+        const first = links[0];
+        const last = links[links.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
         }
       });
     }
@@ -401,7 +452,7 @@
       } else {
         scrollBtn.classList.remove('visible');
       }
-    });
+    }, { passive: true });
 
     // Scroll to top on click
     scrollBtn.addEventListener('click', function() {
@@ -429,15 +480,7 @@
         copyBtn.className = 'copy-code-btn';
         copyBtn.setAttribute('aria-label', 'Copy code');
         copyBtn.textContent = 'Copy';
-        copyBtn.setAttribute('data-copy-target', '#' + (codeBlock.id || ''));
         pre.appendChild(copyBtn);
-      }
-    });
-
-    // Ensure code blocks have IDs for copying
-    document.querySelectorAll('pre code').forEach((codeBlock, index) => {
-      if (!codeBlock.id) {
-        codeBlock.id = 'code-block-' + index;
       }
     });
   }
