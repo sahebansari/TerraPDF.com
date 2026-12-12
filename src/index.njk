@@ -8,25 +8,57 @@ layout: base.njk
 <div class="home-simple">
   <section class="home-simple-hero">
     <div class="container home-simple-hero-inner">
-      <p class="home-simple-eyebrow">Free, MIT-licensed PDF generation for .NET</p>
-      <h1 class="hero-title">Create clean PDFs directly from C#.</h1>
-      <p class="tagline">
-        TerraPDF is a lightweight, zero-dependency PDF library for invoices, reports, tables,
-        QR codes, barcodes, bookmarks, custom fonts, and encrypted documents.
-      </p>
+      <div class="home-hero-copy">
+        <p class="home-simple-eyebrow">Free, MIT-licensed PDF generation for .NET</p>
+        <h1 class="hero-title">Create clean PDFs directly from <span class="hero-accent">C#.</span></h1>
+        <p class="tagline">
+          TerraPDF is a lightweight, zero-dependency PDF library for invoices, reports, tables,
+          QR codes, barcodes, bookmarks, custom fonts, and encrypted documents.
+        </p>
 
-      <div class="hero-cta">
-        <a href="/getting-started/" class="btn btn-primary btn-large">Get Started</a>
-        <a href="/samples/" class="btn btn-outline btn-large">View Samples</a>
-        <a href="https://github.com/sahebansari/TerraPDF" class="btn btn-outline btn-large" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <div class="hero-cta">
+          <a href="/getting-started/" class="btn btn-primary btn-large">Get Started</a>
+          <a href="/samples/" class="btn btn-outline btn-large">View Samples</a>
+          <a href="https://github.com/sahebansari/TerraPDF" class="btn btn-outline btn-large" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+
+        <div class="home-simple-badges">
+          <span>Zero dependencies</span>
+          <span>Pure C#</span>
+          <span>.NET 8 / 9 / 10</span>
+          <span>v{{ site.version }}</span>
+        </div>
       </div>
 
-      <div class="home-simple-badges">
-        <span>Zero dependencies</span>
-        <span>Pure C#</span>
-        <span>.NET 8 / 9 / 10</span>
-        <span>v{{ site.version }}</span>
+      <div class="home-hero-code" data-theme="dark">
+        <div class="code-titlebar">
+          <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
+          Program.cs
+        </div>
+        <pre class="showcase-pre"><code class="language-csharp">Document.Create(doc =&gt;
+{
+    doc.Page(page =&gt;
+    {
+        page.Size(PageSize.A4);
+        page.Margin(2.5, Unit.Centimetre);
+        page.Content()
+            .Text("Hello, PDF")
+            .Bold().FontSize(24);
+    });
+}).PublishPdf("hello.pdf");</code></pre>
+        <div class="home-hero-install"><span aria-hidden="true">$</span>dotnet add package TerraPDF</div>
       </div>
+    </div>
+  </section>
+
+  <section class="home-facts" aria-label="TerraPDF at a glance">
+    <div class="container">
+      <ul>
+        <li><strong>Zero</strong><span>external dependencies</span></li>
+        <li><strong>100%</strong><span>pure C#</span></li>
+        <li><strong>PDF 1.7</strong><span>standards-based output</span></li>
+        <li><strong>AES-256</strong><span>encryption built in</span></li>
+      </ul>
     </div>
   </section>
 
@@ -50,7 +82,7 @@ layout: base.njk
           </p>
         </div>
         <div class="home-release-actions">
-          <a href="/changelog/" class="btn btn-primary">What's new</a>
+          <a href="/changelog/" class="btn btn-gold">What's new</a>
         </div>
       </div>
     </div>
@@ -64,7 +96,7 @@ layout: base.njk
       </div>
 
       <div class="showcase-panel">
-        <div class="showcase-code">
+        <div class="showcase-code" data-theme="dark">
           <div class="code-titlebar">
             <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
             PackingSlip.cs
@@ -202,7 +234,7 @@ Document.Create(doc =&gt;
       </div>
 
       <div class="showcase-panel">
-        <div class="showcase-code">
+        <div class="showcase-code" data-theme="dark">
           <div class="code-titlebar">
             <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
             create_pdf &middot; written by the agent
