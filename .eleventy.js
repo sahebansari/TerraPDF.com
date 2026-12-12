@@ -12,6 +12,7 @@ module.exports = function(eleventyConfig) {
   // Browsers request /favicon.ico regardless of the <link> tags
   eleventyConfig.addPassthroughCopy({"images/favicon/favicon.ico": "favicon.ico"});
   eleventyConfig.addPassthroughCopy({"robots.txt": "robots.txt"});
+  eleventyConfig.addPassthroughCopy({"fadaf02a8f60aa45b5defad2f2eb83eb.txt": "fadaf02a8f60aa45b5defad2f2eb83eb.txt"}); // IndexNow ownership key
   eleventyConfig.addPassthroughCopy("LICENSE");
 
   // Markdown tables: emit <th scope="col"> for accessibility (WCAG H63).
