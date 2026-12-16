@@ -16,6 +16,10 @@ A free, pure C# library designed for fast and reliable PDF generation.
 
 📚 **Documentation:** https://github.com/sahebansari/TerraPDF/tree/master/docs
 
+> **New in 2.5.0:** Partial Telugu shaping for registered fonts with OpenType `tel2`
+features: conjuncts and vowel signs render joined, and copy, paste and search work
+through `/ActualText`. See [Custom Fonts](/docs/custom-fonts/).
+>
 > **New in 2.4.1:** Chaining a horizontal and a vertical alignment
 (`AlignRight().AlignMiddle()`) now applies both, and tables on a page with a
 `DefaultTextStyle` no longer overlap the content after them. See the
