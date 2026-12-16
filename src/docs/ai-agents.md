@@ -335,7 +335,7 @@ When in doubt, use a literal hex string.
 ### 6. Standard fonts are Latin-only
 
 The built-in standard-14 fonts (`Helvetica`, `Times`, `Courier`) cover
-**WinAnsiEncoding** only. Cyrillic, Greek, Devanagari, CJK, `→`, `−`, and most
+**WinAnsiEncoding** only. Cyrillic, Greek, Devanagari, Telugu, CJK, `→`, `−`, and most
 typographic symbols render as `?` unless you register a TrueType font:
 
 ```csharp
@@ -587,7 +587,7 @@ Document.Create(new MyReport()).PublishPdf("report.pdf");
 | `page.Size(PageSize.A4.Landscape)` | `page.Size(PageSize.Landscape(PageSize.A4))` | `PageSize` members are tuples, not objects |
 | `canvas.Text(...)` positioned by top-left | Pass the **baseline** y | `Text` is the one baseline-anchored primitive |
 | `FillPie(cx, cy, rx, ry, ...)` | `FillPie(x, y, width, height, ...)` | Pies take a bounding box; only `Arc`/`Sector` take centre + radii |
-| Cyrillic/Devanagari in a standard font | `FontFamily.Register(...)` then `.FontFamily("Name")` | Standard-14 fonts are WinAnsiEncoding only |
+| Cyrillic/Devanagari/Telugu in a standard font | `FontFamily.Register(...)` then `.FontFamily("Name")` | Standard-14 fonts are WinAnsiEncoding only |
 | `doc.Encrypt(...)` after `doc.Page(...)` | Call `Encrypt` first | Encryption must be configured before pages |
 | `Text("Chapter 1")` expecting a TOC entry | `H1("Chapter 1")` | Only `H1`–`H6` are collected |
 | `row.Item()` | `row.RelativeItem()` / `ConstantItem()` / `AutoItem()` | `Item()` exists on `ColumnDescriptor` only |
