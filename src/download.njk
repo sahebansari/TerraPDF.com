@@ -121,6 +121,12 @@ dotnet test</code></pre>
     <h2>Version History</h2>
     <p>See what's new in each release:</p>
 
+     <h3>v2.5.1 - December 16, 2026</h3>
+     <ul>
+       <li><strong>Maintenance release</strong>: no API changes. Corrects the assembly version and release notes reported by 2.5.0.</li>
+       <li><strong>Agent packages</strong>: TerraPDF.Agents 1.0.3 and TerraPDF.Mcp 1.0.5 build on TerraPDF 2.5, so PDFs they create shape Telugu text in a registered font.</li>
+     </ul>
+
      <h3>v2.5.0 - December 16, 2026</h3>
      <ul>
        <li><strong>Telugu shaping</strong>: fonts with OpenType <code>tel2</code> features render conjuncts and vowel signs joined, with <code>GSUB</code> substitution and <code>GPOS</code> mark placement, in pure C#. Shaped runs carry their source text as <code>/ActualText</code> for copy, paste and search.</li>
