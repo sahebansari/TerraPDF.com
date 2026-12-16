@@ -62,7 +62,8 @@ No public API changed. See [Layout](/docs/layout/) and the
 > **New in 2.0.0:** Custom font embedding — `FontFamily.Register(...)` loads a TrueType font
 (brand typefaces, or scripts beyond WinAnsiEncoding like Cyrillic and Greek) and uses it via the
 same `TextStyle.FontFamily(...)` API as the built-in families — including automatic, pure-C#
-Devanagari-aware rendering (conjunct ligatures, reph, and below-base 'ra' forms, no native
+Devanagari-aware rendering (conjunct ligatures, reph, and below-base 'ra' forms), partial Telugu
+shaping (syllable reordering, GSUB substitution, GPOS mark placement), no native
 shaping engine). See [Custom Fonts](/docs/custom-fonts/).
 >
 > Also: Code128 barcodes and QR codes (ISO/IEC 18004, versions 1-40, all four error correction levels) via `container.Barcode(...)` and `container.QrCode(...)` — rendered as vector-filled rectangles, no raster image pipeline, placeable anywhere a `Column`, `Row`, or `Table` cell can go. TerraPDF also multi-targets **.NET 10 (LTS)** alongside .NET 8 and 9.

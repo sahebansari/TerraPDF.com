@@ -13,6 +13,52 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.5.0] - 2026-12-16
+
+### Added
+
+- Partial Telugu shaping for registered fonts with OpenType `tel2` features:
+  syllable reordering and `GSUB` substitution, so conjuncts and vowel signs
+  render joined. Each Telugu run carries its source text as `/ActualText` for
+  copy, paste and search. `GPOS` spacing and mark placement are applied.
+
+### Fixed
+
+- Oversized words wrap between Unicode text elements, keeping combining marks
+  and Devanagari and Telugu conjuncts together. A text element wider than the
+  line is kept intact and can overflow.
+
+### Performance
+
+- Reduced the time and memory needed to wrap oversized ASCII and Telugu words.
+- Reduced temporary allocations when reordering Devanagari consonant clusters.
+- Reused table checksums when embedding a TrueType font subset.
+
+---
+
+## [2.4.3] - 2026-11-30
+
+A maintenance release. The library's API and output are unchanged.
+
+### Agent packages
+- **TerraPDF.Mcp 1.0.4**: fixes the path of `server.json` inside the package.
+  Earlier versions stored it as `.mcp//server.json`, so NuGet.org reported it as
+  missing and showed no MCP client configuration. The tools are unchanged.
+
+---
+
+## [2.4.2] - 2026-11-30
+
+A maintenance release. The library's API and output are unchanged.
+
+### Agent packages
+- **TerraPDF.Mcp 1.0.3**: adds the ownership marker the official MCP Registry
+  requires to the package README, shortens the `server.json` description to the
+  registry's 100-character limit, and moves to the `2025-12-11` schema. The
+  tools are unchanged.
+
+---
+
 ## [2.4.1] - 2026-11-29
 
 A bug-fix release.

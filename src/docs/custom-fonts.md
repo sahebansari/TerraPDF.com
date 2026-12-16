@@ -1,13 +1,13 @@
 ---
 title: "Custom Fonts & Full Unicode"
-description: "Embed TrueType fonts with FontFamily.Register for full Unicode text, including pure-C# Devanagari-aware shaping — no native dependencies."
+description: "Embed TrueType fonts with FontFamily.Register for full Unicode text, including pure-C# Devanagari and Telugu shaping — no native dependencies."
 layout: base.njk
 docPage: true
 permalink: /docs/custom-fonts/
 ---
 # Custom Fonts & Full Unicode
 
-The three built-in families — Helvetica, Times, Courier — are rendered through `WinAnsiEncoding`, which covers Western European text but not brand typefaces or scripts outside Windows-1252 (Cyrillic, Greek, Devanagari, and beyond). `FontFamily.Register` embeds a real TrueType font under a name of your choosing, so `.FontFamily(...)` can select it exactly like a built-in family, with full Unicode text wherever the font has glyphs.
+The three built-in families — Helvetica, Times, Courier — are rendered through `WinAnsiEncoding`, which covers Western European text but not brand typefaces or scripts outside Windows-1252 (Cyrillic, Greek, Devanagari, Telugu, and beyond). `FontFamily.Register` embeds a real TrueType font under a name of your choosing, so `.FontFamily(...)` can select it exactly like a built-in family, with full Unicode text wherever the font has glyphs.
 
 No external package is required — font parsing, embedding, and glyph-ID text encoding are implemented entirely in `System`-namespace code.
 
@@ -89,9 +89,23 @@ page.Content().Text("धर्म, वर्तमान, दुर्बलत�
 
 Every correction reads its substitution rules straight from the registered font's own `GSUB` table, so results depend on the font — most well-designed Devanagari fonts define these rules for nearly every consonant.
 
+## Telugu Shaping
+
+Text in a registered font with OpenType `tel2` features, such as Noto Sans Telugu, is split into syllables, reordered, and shaped with the font's own `GSUB` rules, so conjuncts stack and vowel signs join their consonants. The font's `GPOS` rules then adjust spacing and place marks. It is automatic, pure C#, and needs no API call:
+
+```csharp
+FontFamily.Register("NotoTelugu", "fonts/NotoSansTelugu-Regular.ttf");
+
+page.DefaultTextStyle(s => s.FontFamily("NotoTelugu"));
+page.Content().Text("హైదరాబాద్ ప్రయాణం");
+```
+
+Because one shaped glyph can stand for several characters, each Telugu run also carries its source text as `/ActualText`, so copy, paste and search return the original text. Wrapping keeps conjuncts together: a text element wider than the line is kept intact and can overflow.
+
 ## Known Limitations
 
 - **TrueType outlines only.** `.ttf` files, and `.otf` files that still carry a `glyf`/`loca` table, are supported. CFF-flavoured OpenType (`OTTO`) and TrueType Collections (`.ttc`) throw `NotSupportedException`.
 - **Subsetting is stage 1.** Unused `glyf` outlines are blanked, but `hmtx`, `loca`, `cmap`, `GSUB`/`GPOS`, `post`, and `name` are still sized for the whole font — see [Automatic Glyph Subsetting](#automatic-glyph-subsetting) above.
 - **No synthetic bold/italic.** An unregistered style falls back to the closest registered variant rather than skewing or thickening glyphs to fake it.
+- **Partial Telugu shaping.** Cursive and mark-to-ligature attachment, and alternate or reverse chaining substitution, aren't applied. Results haven't been compared with a full shaping engine across fonts. Copy, paste and search rely on the PDF reader honouring `/ActualText`; a reader that ignores it loses characters from shaped Telugu. Fonts that only support the older `telu` script tag aren't shaped.
 - **Partial Devanagari shaping.** `blwf` — below-base forms for consonants other than र, used by some fonts for other subjoined forms — relies on contextual GSUB lookups that aren't parsed, so those specific cases may still draw as separate glyphs. This is intentional: TerraPDF stays pure managed C# with no native dependency and won't bundle a full shaping engine (no GPOS mark positioning, no general Indic reordering beyond matra and reph) — this is a scoped, font-data-driven substitution, not a shaping engine.
