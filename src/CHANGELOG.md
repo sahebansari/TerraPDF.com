@@ -13,6 +13,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.5.1] - 2026-12-16
+
+A maintenance release. The library's API is unchanged.
+
+### Fixed
+- The 2.5.0 package reported assembly and file version 2.4.3 and carried the
+  2.4.3 release notes. They now say 2.5.1.
+
+### Agent packages
+- **TerraPDF.Agents 1.0.3** and **TerraPDF.Mcp 1.0.5** build on TerraPDF 2.5, so
+  PDFs they create shape Telugu text in a registered font. Earlier versions
+  used the 2.4 library. The tools are unchanged.
+
+---
+
 ## [2.5.0] - 2026-12-16
 
 ### Added
